@@ -38,6 +38,8 @@
 
 **远离训练数据的稳定性检验（预登记，两个阶段）。** 只用 MP 数据训练的模型，在框架不在 MP 里、化学体系熟悉的候选上，挑出稳定结构的能力和熟悉的候选上相近：第一阶段（WBM）比值 0.91（事后修正后），第二阶段（Alexandria，四个模型）0.97，95% 区间下限都刚过 0.8 的门槛。化学和框架都陌生时开始下降（部分成立）。按预登记规则，D10 从“暂缓”改为“候选投入”。设计见 [modules/csp/FAR_FROM_TRAINING_TEST.md](modules/csp/FAR_FROM_TRAINING_TEST.md) 和 [modules/csp/FAR_FROM_TRAINING_STAGE2.md](modules/csp/FAR_FROM_TRAINING_STAGE2.md)，结果见 [第一阶段](results/csp_far_stage1_20261124T0908Z/report.md) 和 [第二阶段](results/csp_far_stage2_20261125T1725Z/report.md)。
 
+**从初始结构出发的试点（预登记，部分成立）。** 第二阶段从 DFT 弛豫好的结构出发；这次改为从原型库重建的初始结构出发，在化学和框架都陌生的 557 个条目上用 MatRIS-10M-MP 弛豫。区分稳定结构的 Somers' D 为 0.62（95% 区间 0.51–0.72），从 DFT 结构出发是 0.76，模板式基线 Wrenformer 是 0.08。起点的代价 p = 0.81，但区间下限 0.70 低于预登记的 0.8，所以是部分成立，D10 仍为候选投入。只有一个模型；计分时修了两个不改变判定数字的脚本错误。设计和结果见 [modules/csp/INITIAL_STRUCTURE_PILOT.md](modules/csp/INITIAL_STRUCTURE_PILOT.md) 第 14 节。
+
 ## 证据规则
 
 每个模块都按同一套规则做：
@@ -169,6 +171,8 @@ Both re-scoring modules match the official leaderboard value by value (κ_SRME: 
 ![CSP random-removal control: per-target results](results/csp_r_eval_20261124T0335Z/per_target_consensus.png)
 
 **Stability test far from training data (pre-registered, two stages).** On candidates whose framework is absent from MP but whose chemistry is familiar, MP-only models pick stable structures about as well as on familiar candidates: Stage 1 (WBM) ratio 0.91 (after a post-hoc fix), Stage 2 (Alexandria, four models) 0.97, with both 95% lower bounds just above the 0.8 threshold. When chemistry and framework are both unfamiliar, performance starts to drop (partial). By the pre-registered rule, D10 moves from "defer" to "candidate investment". Design: [modules/csp/FAR_FROM_TRAINING_TEST.md](modules/csp/FAR_FROM_TRAINING_TEST.md) and [modules/csp/FAR_FROM_TRAINING_STAGE2.md](modules/csp/FAR_FROM_TRAINING_STAGE2.md); results: [Stage 1](results/csp_far_stage1_20261124T0908Z/report.md) and [Stage 2](results/csp_far_stage2_20261125T1725Z/report.md).
+
+**Pilot starting from initial structures (pre-registered, partial).** Stage 2 started from DFT-relaxed structures; this pilot starts from initial structures rebuilt from a prototype library and relaxes them with MatRIS-10M-MP, on 557 entries where chemistry and framework are both unfamiliar. Somers' D for separating stable structures is 0.62 (95% interval 0.51–0.72), against 0.76 from DFT structures and 0.08 for the template-like baseline Wrenformer. The cost of the starting point is p = 0.81, but its lower bound of 0.70 is below the pre-registered 0.8, so the outcome is partial and D10 stays a candidate investment. One model only; two script errors fixed during scoring change no decision number. Design and results: [modules/csp/INITIAL_STRUCTURE_PILOT.md](modules/csp/INITIAL_STRUCTURE_PILOT.md), Section 14.
 
 ### Evidence rules
 
