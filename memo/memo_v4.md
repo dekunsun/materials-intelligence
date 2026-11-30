@@ -1,10 +1,16 @@
-<!-- Exported from Claude Docs on 2026-11-27. -->
+<!-- Exported from Claude Docs on 2026-11-30. -->
 
 # Investment Decision Memo v4：远离训练数据的检验之后
 
 2026-11-27 · Dekun Sun
 
 结论：预登记的“远离训练数据的稳定性检验”两个阶段都成立，所以更大规模的晶体筛选从暂缓改为候选投入，先做一个小规模、从初始结构出发的试点；电池维持两笔内部小投入和限定范围的合作；芯片散热维持观察。
+
+> **更新（2026-11-30，初始结构试点之后）：** 试点的规则在运行前提交到 git（commit `86c8c48`）。结果是部分成立，**更大规模的晶体筛选仍为候选投入**，决策表里其他行不变。
+>
+> 在化学和框架都陌生、有原型模板的 557 个条目上，MatRIS-10M-MP 从原型库重建的初始结构出发，Somers' D 为 0.62（95% 区间 0.51–0.72）；从 DFT 结构出发是 0.76，模板式基线 Wrenformer 是 0.08。区分明显高于随机，也高于模板式基线，所以停止条件没有出现。但起点的代价 p = 0.81，区间下限 0.70，没有达到预登记的 0.8。
+>
+> 范围：只有一个模型；和基线的差距大，主要是因为基线弱。计分时修了两个脚本错误，都不改变判定数字。看板新增 E051；第 3、5 节里这一项的继续和停止条件，以及“下一步”第 1 项，已按结果改写。详见 `modules/csp/INITIAL_STRUCTURE_PILOT.md` 第 14 节。
 
 ## 结论：三笔候选投入
 
@@ -88,7 +94,7 @@
 | 电池：进入新家族时先做一小组探索性样本 | 批准（限定范围） | 实验 | 前几次实验里模型排序和实测一致 | 排序不一致：退回家族规则或随机探索 |
 | 电池：用强化学习选材 | 暂缓 | 算力 | 多种子重做后，在官方、cv5 和按系列分组上都优于计算筛选 | 任一划分上不优于计算筛选 |
 | 电池：和电池厂谈合作（只谈联合探索） | 批准（限定范围） | 伙伴 | 伙伴同意按带测试条件（温度、倍率）的电芯级指标设里程碑 | 没有伙伴愿意确定电芯级测试条件，或谈判要求超出电导率证据的承诺 |
-| CSP：更大规模的晶体筛选算力 | **候选投入**（v3：暂缓） | 算力 | 从初始结构出发的小试点里，模型在化学和结构同时陌生的候选上仍有区分 | 试点里的区分接近随机，或和模板式基线一样失败 |
+| CSP：更大规模的晶体筛选算力 | **候选投入**（v3：暂缓） | 算力 | 预登记的后续检验从初始结构出发，达到试点的“成立”规则：p 的 95% 区间下限不低于 0.8（试点为 0.81，下限 0.70，E051） | 后续检验里的区分接近随机，或和模板式基线一样失败（试点里两者都没有出现） |
 | 散热：为找导热材料提升通用模型的 κ 分数 | 不投入 | 算力 | 在更难、含复杂结构的数据集上，模型排序分歧变大 | — |
 | 散热：发现新的导热材料 | 观察 | 算力和实验 | 一个买家（不是供应商）公开说某种材料是限制并愿意付钱 | — |
 | 散热：已知高导热材料的器件化（即更完善的工程测试） | 观察 | 伙伴 | 金刚石散热服务器有按 OCP 热阻或结温报告的独立测试 | — |
@@ -117,8 +123,8 @@
 
 | 如果出现 | 会改变什么 |
 | --- | --- |
-| 从初始结构出发的小试点里，模型在化学和结构同时陌生的候选上仍有区分 | 晶体筛选从候选投入改为批准（限定范围） |
-| 试点里的区分接近随机，或和模板式基线一样失败 | 晶体筛选退回暂缓；“模型能在陌生结构上筛选”只在从 DFT 结构出发时成立 |
+| 预登记的后续检验从初始结构出发，p 的 95% 区间下限不低于 0.8（试点为 0.81，下限 0.70） | 晶体筛选从候选投入改为批准（限定范围） |
+| 后续检验里的区分接近随机，或和模板式基线一样失败（试点里两者都没有出现） | 晶体筛选退回暂缓；“模型能在陌生结构上筛选”只在从 DFT 结构出发时成立 |
 | ABC2D6 组补训练两个种子后，不丢模板时 consensus 的波动也很大 | CSP 对照的解读要重新看；目前三个随机组都是 8，波动看起来不大 |
 | 一个买家（不是供应商）公开说某种散热材料是限制并愿意付钱；或封装团队说热阻主要在材料层 | 散热从观察回到候选投入，先做已知材料的器件化 |
 | 多种子重做后，强化学习在所有划分上稳定优于计算筛选 | 强化学习选材改为小规模试点 |
@@ -126,7 +132,7 @@
 
 **下一步（按依赖关系，不按日历）：**
 
-1. 晶体筛选的小试点：从初始结构（不是 DFT 弛豫好的结构）出发，重点是化学和结构同时陌生的候选，加一个模板式基线。先写设计和花费上限，再决定花不花算力。
+1. 晶体筛选的小试点：已完成，部分成立（见文首 2026-11-30 的更新）。后续检验需要新的预登记，目前没有安排。
 2. 可选：ABC2D6 组补训练 seed 43、44（约 $5，付费，需要单独批准）。
 3. 电池的强化学习多种子重做。
 4. 看板 v0.2：排序和敏感度页、资源视图。
@@ -152,6 +158,12 @@
 2026-11-27 · Dekun Sun
 
 Conclusion: both stages of the pre-registered stability test far from training data hold. So larger-scale crystal screening moves from defer to candidate investment, starting with a small pilot from initial structures. Batteries keep two small internal investments and a limited-scope partnership; chip cooling stays on watch.
+
+> **Update (30 November 2026, after the initial-structure pilot):** the pilot's rules were committed to git before the run (commit `86c8c48`). The outcome is partial, so **larger-scale crystal screening stays a candidate investment**; no other row of the decision table changes.
+>
+> On 557 entries with unfamiliar chemistry and framework that have a prototype template, MatRIS-10M-MP starting from initial structures rebuilt from a prototype library gives Somers' D of 0.62 (95% interval 0.51–0.72), against 0.76 from DFT structures and 0.08 for the template-like baseline Wrenformer. Separation is clearly above random and above the template baseline, so the stop condition does not occur. But the cost of the starting point, p = 0.81, has a lower bound of 0.70, short of the pre-registered 0.8.
+>
+> Scope: one model only; the large gap to the baseline mostly reflects a weak baseline. Two script errors were fixed during scoring, and neither changes a decision number. The board gains E051; this item's continue and stop conditions in Sections 3 and 5, and item 1 of the next steps, are rewritten to match the result. See `modules/csp/INITIAL_STRUCTURE_PILOT.md`, Section 14.
 
 ## Conclusion: three candidate investments
 
@@ -235,7 +247,7 @@ Near-term commercial impact and long-term scientific value are listed separately
 | Batteries: a small exploratory batch when entering a new family | Approve (limited scope) | Experiments | In the first few experiments the model's ranking agrees with measurement | Rankings disagree: fall back to the family rule or random exploration |
 | Batteries: RL for material selection | Defer | Compute | After multi-seed reruns, beats computational screening on the official, cv5 and series-grouped splits | Does not beat computational screening on any split |
 | Batteries: partnership talks with a cell maker (joint exploration only) | Approve (limited scope) | Partner | The partner agrees to milestones on cell-level metrics with test conditions (temperature, rate) | No partner will fix cell-level test conditions, or talks demand commitments beyond the conductivity evidence |
-| CSP: larger-scale crystal screening compute | **Candidate investment** (v3: defer) | Compute | In a small pilot starting from initial structures, models still separate stable candidates where chemistry and framework are both unfamiliar | In the pilot, separation is close to random, or fails as badly as a template-like baseline |
+| CSP: larger-scale crystal screening compute | **Candidate investment** (v3: defer) | Compute | A pre-registered follow-up from initial structures meets the pilot's "holds" rule: the lower bound of p's 95% interval is at least 0.8 (the pilot gave 0.81 with a lower bound of 0.70, E051) | In a follow-up, separation is close to random, or fails as badly as a template-like baseline (neither occurred in the pilot) |
 | Cooling: raise general models' κ scores to find conductive materials | Do not fund | Compute | On a harder dataset with complex structures, model rankings diverge more | — |
 | Cooling: discover new thermally conductive materials | Watch | Compute and experiments | A buyer (not a supplier) publicly says a material is the limit and will pay | — |
 | Cooling: device integration of known high-conductivity materials (the fuller engineering tests) | Watch | Partner | Diamond-cooled servers get independent tests reported as OCP thermal resistance or junction temperature | — |
@@ -264,8 +276,8 @@ The two-stage test far from training data ran only on a local machine at no cost
 
 | If this happens | What changes |
 | --- | --- |
-| In a small pilot from initial structures, models still separate candidates with unfamiliar chemistry and framework | Crystal screening moves from candidate investment to approve (limited scope) |
-| In the pilot, separation is close to random, or fails as badly as a template-like baseline | Crystal screening goes back to defer; "models can screen unfamiliar frameworks" holds only when starting from DFT structures |
+| In a pre-registered follow-up from initial structures, the lower bound of p's 95% interval is at least 0.8 (the pilot gave 0.81 with a lower bound of 0.70) | Crystal screening moves from candidate investment to approve (limited scope) |
+| In a follow-up, separation is close to random, or fails as badly as a template-like baseline (neither occurred in the pilot) | Crystal screening goes back to defer; "models can screen unfamiliar frameworks" holds only when starting from DFT structures |
 | After two more ABC2D6 seeds, consensus without losing templates also varies widely | The CSP control's reading needs another look; the three random arms are all 8 now, so variation looks small |
 | A buyer (not a supplier) publicly says a cooling material is the limit and will pay; or the packaging team says thermal resistance sits mainly in the material layer | Cooling goes from watch back to candidate investment, starting with device integration of known materials |
 | After multi-seed reruns, RL beats computational screening on every split | RL for material selection becomes a small pilot |
@@ -273,7 +285,7 @@ The two-stage test far from training data ran only on a local machine at no cost
 
 **Next steps (by dependency, not by calendar):**
 
-1. A small crystal-screening pilot: start from initial structures (not DFT-relaxed ones), focus on candidates with unfamiliar chemistry and framework, and add a template-like baseline. Write the design and a spending cap first, then decide whether to spend compute.
+1. The small crystal-screening pilot: done, outcome partial (see the update of 30 November 2026 at the top). A follow-up test would need a new pre-registration; none is planned.
 2. Optional: two more ABC2D6 seeds, 43 and 44 (about $5, paid, needs separate approval).
 3. Multi-seed reruns of RL for batteries.
 4. Board v0.2: ranking and sensitivity page, resource view.
