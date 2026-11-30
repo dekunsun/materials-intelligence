@@ -48,7 +48,8 @@ def main(run: str, stage2: str) -> int:
     df = pd.read_csv(run / "entry_predictions.csv", index_col=0)
     s = pd.read_csv(stage2 / "sample.csv").set_index("mat_id")
     s = s[s.cell == CELL]
-    mi = pd.concat([pd.read_csv(f) for f in sorted((run / "predictions").glob("MatRIS-10M-MP_initial*.csv"))])
+    mi = pd.concat([pd.read_csv(f) for f in sorted((run / "predictions").glob("MatRIS-10M-MP_initial*.csv"))],
+                   ignore_index=True)  # worker files each start at 0
     m2 = pd.read_csv(stage2 / "predictions" / "MatRIS-10M-MP.csv").set_index("mat_id").reindex(s.index)
     ok = mi[~mi.failed.astype(bool) & np.isfinite(mi.e_model)].copy()
     ok["e_atom"] = ok.e_model / ok.nsites

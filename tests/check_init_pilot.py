@@ -71,5 +71,15 @@ try:
 except ModuleNotFoundError as exc:  # far_stage2_relax needs the model environment
     print("SKIP balance checks:", exc)
 
+# Elemental references: every element gets one, including Yb, whose MP 2023 GGA entries have no site count.
+try:
+    from csp.init_pilot_eform import elemental_refs, mp_table
+    refs = elemental_refs(mp_table(require_sites=False))
+    check("Yb" in refs and abs(refs["Yb"] - -1.539608) < 1e-5, "Yb reference is mp-972364 (-1.5396 eV/atom)")
+    old = elemental_refs(mp_table())
+    check(all(abs(old[k] - refs[k]) < 1e-12 for k in old), "site-count filter changes no other reference")
+except FileNotFoundError as exc:  # data/raw is not in the repository
+    print("SKIP reference checks:", exc)
+
 print("ALL_OK" if bad == 0 else f"{bad} FAILED")
 sys.exit(bad > 0)

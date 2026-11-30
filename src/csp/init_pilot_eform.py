@@ -36,9 +36,12 @@ from csp.run_screening import mp2023_ids  # noqa: E402
 THRESHOLD = 0.010  # eV/atom
 
 
-def mp_table() -> pd.DataFrame:
+def mp_table(require_sites: bool = True) -> pd.DataFrame:
+    """MP 2023 GGA entries. require_sites keeps rows with a site count (needed to match validation entries); the
+    elemental references use all rows, since some elemental entries (all five Yb ones) have no site count."""
     mp = pd.read_csv(RAW / "mp_energies.csv.gz", keep_default_na=False, na_values=[""])
-    return mp[mp.material_id.isin(mp2023_ids()) & (mp.energy_type == "GGA") & mp.n_sites.notna()]
+    keep = mp.material_id.isin(mp2023_ids()) & (mp.energy_type == "GGA")
+    return mp[keep & mp.n_sites.notna()] if require_sites else mp[keep]
 
 
 def elemental_refs(mp: pd.DataFrame) -> dict:
@@ -67,7 +70,7 @@ def main(run: str) -> int:
     from pymatgen.core import Composition
     run = Path(run)
     mp = mp_table()
-    refs = elemental_refs(mp)
+    refs = elemental_refs(mp_table(require_sites=False))
     mp["red"] = mp.formula.map(lambda f: Composition(f).reduced_formula)
     mp["spg"] = mp.protostructure_spglib.str.split("_").str[2].astype(int)
     mp["e_form_recomputed"] = [

@@ -77,7 +77,7 @@ def predictions(run: Path, stage2: Path) -> pd.DataFrame:
     entries = json.load(gzip.open(OUT / "entries.json.gz", "rt"))["pilot"]
     recs = json.load(gzip.open(OUT / "initial_structures.json.gz", "rt"))
     has_template = pd.Series({i: bool(recs.get(i, {}).get("assignments")) for i in s.index})
-    refs = elemental_refs(mp_table())
+    refs = elemental_refs(mp_table(require_sites=False))
     e_form_dft = pd.Series({i: eform_alexandria(entries[i], refs) for i in s.index})
     return pd.DataFrame({"source": s.source, "framework": s.framework, "e_hull": s.e_hull,
                          "stable": s.e_hull <= 0, "has_template": has_template, "e_form_dft_mp2020": e_form_dft,

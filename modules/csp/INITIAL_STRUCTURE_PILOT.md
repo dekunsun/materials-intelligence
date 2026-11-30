@@ -1,6 +1,8 @@
 # 晶体筛选小试点：从初始结构出发
 
 > 状态（2026-11-27）：预登记。经过一轮独立审查并按审查修改（第 10 节）；第 11 节的决定已定。本文件提交 git 即为预登记，之后才做正式运行和计分。背景：备忘录 v4 把“更大规模的晶体筛选”改为候选投入，继续条件是“从初始结构出发的小试点里，模型在化学和结构同时陌生的候选上仍有区分”，停止条件是“区分接近随机，或和模板式基线一样失败”（看板 D10）。
+>
+> 结果（2026-11-28 跑完）：**部分成立**，D10 仍为候选投入。见第 14 节。
 
 ## 1. 要回答的问题
 
@@ -122,13 +124,60 @@
 | `src/csp/init_pilot_relax.py` | `data/raw/mlip_venv` | MatRIS 从初始结构弛豫，可分多个进程 |
 | `src/csp/init_pilot_decide.py` | `.venv` | 计分并按第 6 节判定，写 `decision.json` |
 | `src/csp/init_pilot_describe.py` | `.venv` | 描述性数字，写 `descriptive.json`，不影响判定 |
-| `tests/check_init_pilot.py` | `.venv` | 只用编造的输入检查模板路径、填法、判定规则和 557 的选取 |
+| `tests/check_init_pilot.py` | `.venv` | 用编造的输入检查模板路径、填法、判定规则、557 的选取和进程分配；有本地 MP 数据时再检查单质参考能量 |
+
+## 14. 结果（2026-11-28）
+
+运行目录 `results/csp_init_pilot_20261127T1526Z/`，代码版本是预登记提交 86c8c48（`commit.txt`）。判定在 `decision.json`，描述性数字在 `descriptive.json`，每个条目的三个预测在 `entry_predictions.csv`。
+
+### 14.1 运行
+
+- 905 个弛豫全部完成，0 个失败；13 个（1.4%）跑满 500 步没有收敛，按规则照常使用。步数中位数 56，每个结构用时中位数 71 秒。
+- 2026-11-27 15:26Z 开始，三个进程分别在 04:58Z、05:18Z 和 07:27Z 结束，墙钟约 16 小时，共 43 进程小时。预估是 30 小时、88 进程小时，实际约为预估的一半；48 小时停止规则没有触发。
+- Wrenformer 对 557 个有模板的条目都有预测。
+
+### 14.2 判定：部分成立
+
+| 分析 | 条目（稳定 / 框架） | D：MatRIS 从 DFT 结构 | D：MatRIS 从初始结构（95% 区间） | D：Wrenformer | p（95% 区间） | d（95% 区间） | 规则给出 |
+|---|---|---|---|---|---|---|---|
+| **主分析**（有模板） | 557（280 / 150） | 0.76 | 0.62（0.51–0.72） | 0.08 | 0.81（0.70–0.90） | 0.54（0.39–0.65） | 部分成立 |
+| 去掉 m3gnet、orbital 来源 | 217（73 / 80） | 0.71 | 0.58（0.33–0.76） | 0.09 | 0.81（0.56–0.94） | 0.49（0.22–0.75） | 部分成立 |
+| 敏感性：全部 600，没有模板的排最后 | 600（300 / 170） | 0.76 | 0.54（0.39–0.65） | 0.08 | 0.72（0.53–0.82） | 0.46（0.31–0.56） | 部分成立 |
+
+按第 6 节的顺序检查主分析：
+- **不是“失败”：** D（初始）的上限 0.72 远高于 0.2，d 的上限 0.65 大于 0。
+- **不是“成立”：** D（初始）的下限 0.51 > 0.2、d 的下限 0.39 > 0 都满足，但 p 的下限是 0.70，低于 0.8。
+- 两个来源分层都是部分成立，`combine()` 保持主分析的结果。
+
+**对 D10：** 按第 6 节的映射，结果是部分成立，D10 **仍为候选投入**，既不批准也不退回暂缓。
+
+**这说明什么，限于这 557 个条目和 MatRIS-10M-MP 一个模型：**
+- 从初始结构出发，MatRIS 区分稳定和不稳定结构的能力明显高于随机，也明显高于模板式基线。备忘录 v4 的两个停止条件（接近随机；和模板式基线一样失败）都没有出现。
+- 起点的代价：p 的点估计 0.81，即从 DFT 结构换成初始结构，区分度大约降了五分之一；区间下限 0.70，不能排除降了接近三分之一。预登记要求的是“下限也不低于 0.8”，这一点没有达到。
+- Wrenformer 的 D 只有 0.08（没有算区间），在这一格接近随机，所以 d 很大主要是因为基线弱，而不是 MatRIS 特别强。
+
+### 14.3 描述性数字（不影响判定）
+
+- **能量误差：** 选中的填法弛豫后，每原子能量和 DFT 的绝对误差中位数 10.5 meV/atom（带符号的中位数 +5.1，偏高）；从 DFT 结构出发是 8.3 meV/atom。
+- **结构是否回到 DFT 结构：** 557 个条目里，76% 的选中结构和 DFT 结构匹配（pymatgen StructureMatcher，默认容差）。
+- **按填法数分组：** 只有一种填法的 350 个条目（160 个稳定），D 分别是 0.71（DFT 起点）、0.58（初始结构）、0.01（Wrenformer）；有多种填法的 207 个（120 个稳定）是 0.84、0.66、0.15。
+- **按输入结构的框架分组：** 输入框架 MP 里没有的 261 个（107 个稳定）是 0.77、0.72、0.09；MP 里有的 296 个（173 个稳定）是 0.72、0.55、0.07。初始结构在“MP 没见过的框架”上掉得少，这和直觉相反；这些子集没有算区间，只能当线索，不能当结论。
+- **没做：** 第 6 节里“把不稳定结构扩展到高于凸包 0.1–0.3 eV/atom”那一项需要从第二阶段的池子补弛豫，有额外算力，没有跑。
+
+### 14.4 计分时修的两个脚本错误
+
+两个错误都在跑完之后、计分时发现，修法不涉及任何判断；改动和测试一起提交。
+
+1. **`init_pilot_eform.py`，Yb 缺单质参考能量（在看到任何分数之前发现）：** `mp_table()` 只保留有原子数的行（匹配验证条目时需要），而 MP 2023 里 Yb 的 5 个 GGA 单质条目都没有原子数，所以 Yb 没有参考能量，`init_pilot_decide.py` 直接报错。改为参考能量用不加这个筛选的 MP 2023 GGA 表，按第 4 节的定义取能量最低的单质条目（mp-972364）。其他 88 个元素的参考能量完全不变（新加的测试检查这一点），第 4 节的形成能检查不受影响。受影响的只有 1 个条目（YbZn₅Co₃，agm085735254）；它没有模板，Wrenformer 本来就没有预测，所以对任何数字都没有影响。
+2. **`init_pilot_describe.py`，合并时索引重复（在看到判定之后发现）：** 三个进程的输出文件各自从 0 编号，合并时没有重置索引，取“能量最低的填法”时会取到别的文件里的行，脚本报错。改为合并时重置索引。这只影响第 14.3 节的描述性数字；`init_pilot_decide.py` 按数值取最小，不受影响。
 
 ---
 
 # Crystal-screening pilot: starting from initial structures
 
 > Status (2026-11-27): pre-registered. Revised after one independent review (Section 10); the decisions in Section 11 are made. Committing this file to git is the pre-registration; the main run and scoring come after. Background: Memo v4 made larger-scale crystal screening a candidate investment. Its continue condition is "in a small pilot starting from initial structures, models still separate stable candidates where chemistry and framework are both unfamiliar"; its stop condition is "separation is close to random, or fails as badly as a template-like baseline" (board D10).
+>
+> Result (run finished 2026-11-28): **partial**; D10 stays a candidate investment. See Section 14.
 
 ## 1. The question
 
@@ -250,4 +299,49 @@ In run order (all run from the repository root; data in the gitignored `data/raw
 | `src/csp/init_pilot_relax.py` | `data/raw/mlip_venv` | Relaxes the initial structures with MatRIS, optionally in several processes |
 | `src/csp/init_pilot_decide.py` | `.venv` | Scores and applies the Section 6 rules; writes `decision.json` |
 | `src/csp/init_pilot_describe.py` | `.venv` | Descriptive numbers; writes `descriptive.json`; never changes the decision |
-| `tests/check_init_pilot.py` | `.venv` | Checks template paths, assignments, the rules and the 557 selection on made-up inputs only |
+| `tests/check_init_pilot.py` | `.venv` | Checks template paths, assignments, the rules, the 557 selection and the process split on made-up inputs; checks the elemental references when the local MP data is present |
+
+## 14. Results (2026-11-28)
+
+Run directory `results/csp_init_pilot_20261127T1526Z/`, code at the pre-registration commit 86c8c48 (`commit.txt`). The decision is in `decision.json`, the descriptive numbers in `descriptive.json`, and each entry's three predictions in `entry_predictions.csv`.
+
+### 14.1 The run
+
+- All 905 relaxations finished, with 0 failures. 13 (1.4%) reached 500 steps without converging and are used as they are, per the rules. Median 56 steps and 71 seconds per structure.
+- Started 2026-11-27 15:26Z; the three processes finished at 04:58Z, 05:18Z and 07:27Z, about 16 hours of wall time and 43 process-hours. The projection was 30 hours and 88 process-hours, so the run took about half as long. The 48-hour stop rule was not triggered.
+- Wrenformer has a prediction for all 557 entries with a template.
+
+### 14.2 Decision: partial
+
+| Analysis | Entries (stable / frameworks) | D: MatRIS from DFT structures | D: MatRIS from initial structures (95% interval) | D: Wrenformer | p (95% interval) | d (95% interval) | Rule gives |
+|---|---|---|---|---|---|---|---|
+| **Main** (with template) | 557 (280 / 150) | 0.76 | 0.62 (0.51–0.72) | 0.08 | 0.81 (0.70–0.90) | 0.54 (0.39–0.65) | Partial |
+| Without the m3gnet and orbital sources | 217 (73 / 80) | 0.71 | 0.58 (0.33–0.76) | 0.09 | 0.81 (0.56–0.94) | 0.49 (0.22–0.75) | Partial |
+| Sensitivity: all 600, those without a template ranked last | 600 (300 / 170) | 0.76 | 0.54 (0.39–0.65) | 0.08 | 0.72 (0.53–0.82) | 0.46 (0.31–0.56) | Partial |
+
+The main analysis, checked in the order of Section 6:
+- **Not "fails":** the upper bound of D(initial), 0.72, is well above 0.2, and the upper bound of d, 0.65, is above 0.
+- **Not "holds":** the lower bounds of D(initial) (0.51 > 0.2) and d (0.39 > 0) meet the bar, but the lower bound of p is 0.70, below 0.8.
+- Both source strata are partial, so `combine()` keeps the main outcome.
+
+**For D10:** by the mapping in Section 6, a partial outcome means D10 **stays a candidate investment**; it is neither approved nor sent back to defer.
+
+**What this says, for these 557 entries and one model, MatRIS-10M-MP:**
+- Starting from initial structures, MatRIS separates stable from unstable structures clearly better than random and clearly better than the template-like baseline. Neither of Memo v4's stop conditions (close to random; failing as badly as the template baseline) occurs.
+- The cost of the starting point: the point estimate of p is 0.81, so switching from DFT structures to initial structures loses about a fifth of the separation; the lower bound of 0.70 cannot rule out a loss of nearly a third. The pre-registered bar was a lower bound of at least 0.8, and it is not met.
+- Wrenformer's D is only 0.08 (no interval computed), close to random in this cell, so the large d mostly reflects a weak baseline rather than an unusually strong MatRIS.
+
+### 14.3 Descriptive numbers (never change the decision)
+
+- **Energy error:** for the chosen assignment after relaxation, the median absolute error in energy per atom against DFT is 10.5 meV/atom (signed median +5.1, i.e. too high); from DFT structures it is 8.3 meV/atom.
+- **Does the relaxation return to the DFT structure:** for 76% of the 557 entries, the chosen relaxed structure matches the DFT structure (pymatgen StructureMatcher, default tolerances).
+- **By number of assignments:** the 350 entries with one assignment (160 stable) give D of 0.71 (DFT start), 0.58 (initial structures) and 0.01 (Wrenformer); the 207 with several (120 stable) give 0.84, 0.66 and 0.15.
+- **By the framework of the input structure:** the 261 entries whose input framework is absent from MP (107 stable) give 0.77, 0.72 and 0.09; the 296 whose input framework is in MP (173 stable) give 0.72, 0.55 and 0.07. Initial structures lose less on frameworks MP has not seen, which runs against intuition; these subsets have no intervals and are a lead, not a finding.
+- **Not done:** the Section 6 item that extends unstable structures to 0.1–0.3 eV/atom above the hull needs extra relaxations from Stage 2's pool, at extra compute cost, and was not run.
+
+### 14.4 Two script errors fixed during scoring
+
+Both errors were found after the run, while scoring; neither fix involves a judgment call. The changes are committed with their tests.
+
+1. **`init_pilot_eform.py`, no elemental reference for Yb (found before any score was seen):** `mp_table()` keeps only rows with a site count (needed to match validation entries), and all five MP 2023 GGA elemental Yb entries lack one, so Yb had no reference and `init_pilot_decide.py` stopped with an error. The references now use the MP 2023 GGA table without that filter and, as Section 4 defines, take the lowest-energy elemental entry (mp-972364). The other 88 references are unchanged (a new test checks this), and the formation-energy check of Section 4 is unaffected. Only 1 entry is affected (YbZn₅Co₃, agm085735254); it has no template and no Wrenformer prediction, so no number changes.
+2. **`init_pilot_describe.py`, repeated index after merging (found after the decision was seen):** each process's output file is numbered from 0, and merging them without resetting the index made "the lowest-energy assignment" pick rows from other files; the script stopped with an error. The merge now resets the index. This affects only the descriptive numbers in 14.3; `init_pilot_decide.py` takes the minimum by value and is unaffected.

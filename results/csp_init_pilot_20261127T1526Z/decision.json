@@ -1,0 +1,88 @@
+{
+ "what": "Initial-structure pilot decision (src/csp/init_pilot_decide.py), double-extrapolation cell",
+ "outcome": "partial",
+ "main_with_template": {
+  "n": 557,
+  "stable": 280,
+  "frameworks": 150,
+  "missing": {
+   "matris_dft_start": 0,
+   "matris_initial": 0,
+   "wrenformer": 0
+  },
+  "D_matris_dft_start": 0.7602630221763795,
+  "D_matris_initial": 0.618901495616297,
+  "D_wrenformer": 0.08344507478081487,
+  "D_initial_95": [
+   0.5082239977809879,
+   0.7232773369584952
+  ],
+  "p": 0.8140623410100736,
+  "p_95": [
+   0.7038400990738123,
+   0.903395854843027
+  ],
+  "d": 0.5354564208354822,
+  "d_95": [
+   0.38962530831898345,
+   0.6486548438314551
+  ],
+  "outcome": "partial"
+ },
+ "without_m3gnet_orbital": {
+  "n": 217,
+  "stable": 73,
+  "frameworks": 80,
+  "missing": {
+   "matris_dft_start": 0,
+   "matris_initial": 0,
+   "wrenformer": 0
+  },
+  "D_matris_dft_start": 0.71175799086758,
+  "D_matris_initial": 0.5795281582952816,
+  "D_wrenformer": 0.08808980213089801,
+  "D_initial_95": [
+   0.3302547130289066,
+   0.760527308714848
+  ],
+  "p": 0.8142207965784549,
+  "p_95": [
+   0.5588517183875308,
+   0.9436529212669968
+  ],
+  "d": 0.4914383561643836,
+  "d_95": [
+   0.2238617117117117,
+   0.7457582849638111
+  ],
+  "outcome": "partial"
+ },
+ "sensitivity_all_600_missing_rank_last": {
+  "n": 600,
+  "stable": 300,
+  "frameworks": 170,
+  "missing": {
+   "matris_dft_start": 0,
+   "matris_initial": 43,
+   "wrenformer": 43
+  },
+  "D_matris_dft_start": 0.758,
+  "D_matris_initial": 0.5433555555555556,
+  "D_wrenformer": 0.08191111111111105,
+  "D_initial_95": [
+   0.3907334256238837,
+   0.6489236399487825
+  ],
+  "p": 0.7168279097038992,
+  "p_95": [
+   0.5297488591731166,
+   0.8243585630708675
+  ],
+  "d": 0.46144444444444455,
+  "d_95": [
+   0.31162173365425677,
+   0.5641541007437462
+  ],
+  "outcome": "partial"
+ }
+}

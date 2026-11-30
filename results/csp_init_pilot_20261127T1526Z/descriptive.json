@@ -1,0 +1,54 @@
+{
+ "what": "Descriptive numbers, initial-structure pilot (src/csp/init_pilot_describe.py); never change the decision",
+ "missing": {
+  "matris_dft_start": 0,
+  "matris_initial": 43,
+  "wrenformer": 43
+ },
+ "matris_initial": {
+  "relaxations": 905,
+  "failed": 0,
+  "median_steps": 56.0,
+  "share_not_converged": 0.014364640883977901,
+  "share_at_500_steps": 0.014364640883977901,
+  "median_seconds": 71.309,
+  "total_hours": 43.402361944444436,
+  "median_abs_error_ev_per_atom": 0.010490322979329392,
+  "median_error_ev_per_atom": 0.005145881830241006
+ },
+ "matris_dft_start_median_abs_error_ev_per_atom": 0.00825472187106661,
+ "share_chosen_relaxed_matches_dft_structure": 0.7594254937163375,
+ "n_compared_structures": 557,
+ "D_by_assignments": {
+  "one": {
+   "n": 350,
+   "stable": 160,
+   "matris_dft_start": 0.7069736842105263,
+   "matris_initial": 0.5797368421052631,
+   "wrenformer": 0.013157894736842035
+  },
+  "several": {
+   "n": 207,
+   "stable": 120,
+   "matris_dft_start": 0.8367816091954023,
+   "matris_initial": 0.6636015325670499,
+   "wrenformer": 0.149808429118774
+  }
+ },
+ "D_by_input_framework": {
+  "unknown_to_mp": {
+   "n": 261,
+   "stable": 107,
+   "matris_dft_start": 0.7701177327345552,
+   "matris_initial": 0.7204757858963466,
+   "wrenformer": 0.0867823765020026
+  },
+  "known_to_mp": {
+   "n": 296,
+   "stable": 173,
+   "matris_dft_start": 0.7220734057051552,
+   "matris_initial": 0.5516706612152826,
+   "wrenformer": 0.07185488039851506
+  }
+ }
+}
