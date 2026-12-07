@@ -53,6 +53,10 @@ Every module follows the same rules:
 
 A read-only Streamlit app with a Chinese/English toggle: overview (three independent evidence dimensions per direction, no total score), direction detail (six gates, with the source and verification status of every evidence row), decisions, and module results.
 
+![Portfolio board: overview page](board/overview.png)
+
+The overview page (English). Regenerate the image with `board/screenshot.py` while the board is running.
+
 ```bash
 .venv/bin/streamlit run board/app.py
 ```

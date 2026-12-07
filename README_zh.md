@@ -53,6 +53,10 @@
 
 只读的 Streamlit 应用，中英文切换：总览（每个方向的三个独立证据维度，不合成总分）、方向详情（六道关卡和每条证据的出处与核实状态）、决策、模块结果。
 
+![投资组合看板：总览页](board/overview.png)
+
+总览页（英文界面）。看板运行时，用 `board/screenshot.py` 可以重新生成这张图。
+
 ```bash
 .venv/bin/streamlit run board/app.py
 ```
