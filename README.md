@@ -28,7 +28,7 @@ Both re-scoring modules match the official leaderboard value by value (κ_SRME: 
 - [Chip cooling](modules/thermal/COMMERCIAL_EVIDENCE_GATE.md): the problem and its scale have primary support and the acceptance metric is known; but buyer-side sources all point to cooling architecture, with no primary evidence that a new material is needed, so the direction moved to watch.
 - [Solid-state electrolytes](modules/battery/COMMERCIAL_EVIDENCE_GATE.md): the rules were committed to git before any search (commit `80f062e`). Buyer-side cell-level acceptance metrics were found; the material limit buyers name is interface durability, not conductivity; there is no buyer-side conductivity threshold.
 
-**Decisions.** The decision, continue condition and stop condition for 11 investments are in [data/board/decisions.csv](data/board/decisions.csv) and can be browsed by direction on the board. In short: near term, approve only cheap investments that can be checked quickly; larger-scale crystal screening is a candidate investment (listed, not yet approved), chip cooling is on watch, and a battery partnership is limited to joint exploration.
+**Decisions.** The decisions for 11 investments are in [data/board/decisions.csv](data/board/decisions.csv) and can be browsed by direction on the board. Each has a continue condition; six also have a stop condition. In short: near term, approve only cheap investments that can be checked quickly; larger-scale crystal screening is a candidate investment (listed, not yet approved), chip cooling is on watch, and a battery partnership is limited to joint exploration.
 
 ![Stability screening results](results/csp_screening_20261121T192919Z/screening_summary.png)
 

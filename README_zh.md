@@ -28,7 +28,7 @@
 - [芯片散热](modules/thermal/COMMERCIAL_EVIDENCE_GATE.md)：问题和规模有一手依据，验收指标已知；但买家一侧都指向冷却架构，没有一手证据表明需要新材料，方向降为观察。
 - [固态电池](modules/battery/COMMERCIAL_EVIDENCE_GATE.md)：规则在检索前提交到 git（commit `80f062e`）。买家侧的电芯级验收指标找到了；买家点名的材料限制是界面耐久性，不是电导率；没有买家侧的电导率门槛。
 
-**决策。** 11 项投入的决定、继续条件和停止条件在 [data/board/decisions.csv](data/board/decisions.csv)，看板里可以按方向查看。简短地说：近期只批准便宜、能快速检验的投入；更大规模的晶体筛选是候选投入（列入候选，还没有批准），芯片散热观察，和电池厂的合作只谈联合探索。
+**决策。** 11 项投入的决定在 [data/board/decisions.csv](data/board/decisions.csv)，看板里可以按方向查看。每项都有继续条件，其中 6 项还有停止条件。简短地说：近期只批准便宜、能快速检验的投入；更大规模的晶体筛选是候选投入（列入候选，还没有批准），芯片散热观察，和电池厂的合作只谈联合探索。
 
 ![稳定性筛选结果](results/csp_screening_20261121T192919Z/screening_summary.png)
 
