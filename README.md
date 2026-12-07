@@ -4,7 +4,7 @@
 
 **English** · [中文](README_zh.md)
 
-> Status: v0.2, 24 November 2026. An outside-in analysis using public information only; it does not represent the plans of Google DeepMind or any company. Every recommendation is an inference and is marked as such; unverified numbers are marked unverified.
+> Status: v0.3, 30 November 2026. An outside-in analysis using public information only; it does not represent the plans of Google DeepMind or any company. Every recommendation is an inference and is marked as such; unverified numbers are marked unverified.
 
 ## What this project does
 
@@ -28,7 +28,7 @@ Both re-scoring modules match the official leaderboard value by value (κ_SRME: 
 - [Chip cooling](modules/thermal/COMMERCIAL_EVIDENCE_GATE.md): the problem and its scale have primary support and the acceptance metric is known; but buyer-side sources all point to cooling architecture, with no primary evidence that a new material is needed, so the direction moved to watch.
 - [Solid-state electrolytes](modules/battery/COMMERCIAL_EVIDENCE_GATE.md): the rules were committed to git before any search (commit `80f062e`). Buyer-side cell-level acceptance metrics were found; the material limit buyers name is interface durability, not conductivity; there is no buyer-side conductivity threshold.
 
-**Decisions.** The decision, continue condition and stop condition for 11 investments are in [data/board/decisions.csv](data/board/decisions.csv) and can be browsed by direction on the board. In short: near term, approve only cheap investments that can be checked quickly; defer larger-scale crystal screening, watch chip cooling, and limit a battery partnership to joint exploration.
+**Decisions.** The decision, continue condition and stop condition for 11 investments are in [data/board/decisions.csv](data/board/decisions.csv) and can be browsed by direction on the board. In short: near term, approve only cheap investments that can be checked quickly; larger-scale crystal screening is a candidate investment (listed, not yet approved), chip cooling is on watch, and a battery partnership is limited to joint exploration.
 
 ![Stability screening results](results/csp_screening_20261121T192919Z/screening_summary.png)
 
