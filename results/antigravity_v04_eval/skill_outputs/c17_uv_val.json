@@ -1,0 +1,82 @@
+{
+  "skill": "cif-structure-validator",
+  "version": "0.4.0",
+  "verdict": "PASS",
+  "rd_gate_action": "PROCEED_TO_HULL",
+  "diagnostic_flags": [],
+  "structure_summary": {
+    "formula": "Ti4 O8",
+    "reduced_formula": "TiO2",
+    "chemical_system": "O-Ti",
+    "num_sites": 12,
+    "is_ordered": true,
+    "volume_ang3": 136.2997,
+    "volume_per_atom_ang3": 11.3583,
+    "density_g_cm3": 3.892,
+    "lattice": {
+      "a": 3.785,
+      "b": 3.785,
+      "c": 9.514,
+      "alpha": 90.0,
+      "beta": 90.0,
+      "gamma": 90.0
+    }
+  },
+  "symmetry": {
+    "spacegroup_symbol": "I4_1/amd",
+    "spacegroup_number": 141,
+    "crystal_system": "tetragonal",
+    "lattice_type": "tetragonal",
+    "symprec": 0.01
+  },
+  "geometry_check": {
+    "min_distance_angstrom": 1.934,
+    "min_pair": [
+      "O",
+      "Ti"
+    ],
+    "min_radius_ratio": 0.8558,
+    "clashing_pairs_count": 0,
+    "clash_threshold_ratio": 0.7,
+    "min_distance_floor_angstrom": 1.0,
+    "volume_bounds_ang3_per_atom": [
+      3.5,
+      80.0
+    ]
+  },
+  "charge_check": {
+    "charge_plausible": true,
+    "method_used": "bond_valence_analyzer",
+    "bv_assigned": true,
+    "bv_valences": [
+      4,
+      4,
+      4,
+      4,
+      -2,
+      -2,
+      -2,
+      -2,
+      -2,
+      -2,
+      -2,
+      -2
+    ],
+    "top_oxi_state_guess": {
+      "Ti": 4.0,
+      "O": -2.0
+    }
+  },
+  "provenance": {
+    "input_path": "/home/antigravity/materials-intelligence/results/antigravity_v04_eval/crystals/C17_candidate.cif",
+    "input_sha256": "d5004215a3f6850e252a2f7367591b60f179ccb0db2fd3e2c113b79a1d10ae32",
+    "script_sha256": "5d5be8ae3118b812ba21c5410ae45115c069a191f7497413481ba7f71613cb48",
+    "reproduction_level": "forward-simulation",
+    "packages": {
+      "pymatgen": "2026.10.24",
+      "spglib": "2.8.0",
+      "numpy": "2.5.5"
+    },
+    "timestamp_utc": "2026-12-08T23:09:45.310318+00:00"
+  }
+}

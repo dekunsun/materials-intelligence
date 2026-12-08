@@ -1,0 +1,362 @@
+[
+  {
+    "case_id": "C01",
+    "domain": "chip_cooling",
+    "description": "Zinc-blende BAs ultra-high-kappa crystal",
+    "formula": "BAs",
+    "target_formula": "BAs",
+    "energy_per_atom_ev": -5.855,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C01_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C01_target.cif",
+    "expected_decision": "ADVANCE",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.0,
+      "formation_energy_per_atom_ev": -0.18575,
+      "min_distance_angstrom": 2.0685,
+      "primary_xrd_2theta_deg": 32.4364,
+      "spacegroup_number": 216
+    }
+  },
+  {
+    "case_id": "C02",
+    "domain": "chip_cooling",
+    "description": "Wurtzite AlN wide-bandgap thermal substrate",
+    "formula": "AlN",
+    "target_formula": "AlN",
+    "energy_per_atom_ev": -7.668,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C02_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C02_target.cif",
+    "expected_decision": "ADVANCE",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.0,
+      "formation_energy_per_atom_ev": -1.62985,
+      "min_distance_angstrom": 1.8904,
+      "primary_xrd_2theta_deg": 33.2155,
+      "spacegroup_number": 186
+    }
+  },
+  {
+    "case_id": "C03",
+    "domain": "chip_cooling",
+    "description": "Diamond Si canonical thermal reference",
+    "formula": "Si",
+    "target_formula": "Si",
+    "energy_per_atom_ev": -5.4254,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C03_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C03_target.cif",
+    "expected_decision": "ADVANCE",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.0,
+      "formation_energy_per_atom_ev": 0.0,
+      "min_distance_angstrom": 2.3517,
+      "primary_xrd_2theta_deg": 28.4421,
+      "spacegroup_number": 227
+    }
+  },
+  {
+    "case_id": "C04",
+    "domain": "solid_state_electrolytes",
+    "description": "Triphylite olivine LiFePO4 cathode/electrolyte ref",
+    "formula": "LiFePO4",
+    "target_formula": "LiFePO4",
+    "energy_per_atom_ev": -7.585,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C04_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C04_target.cif",
+    "expected_decision": "ADVANCE",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.0,
+      "formation_energy_per_atom_ev": -2.501543,
+      "min_distance_angstrom": 1.5244,
+      "primary_xrd_2theta_deg": 35.5998,
+      "spacegroup_number": 62
+    }
+  },
+  {
+    "case_id": "C05",
+    "domain": "solid_state_electrolytes",
+    "description": "Sulfide superionic gamma-Li3PS4 (Pmn2_1)",
+    "formula": "Li3PS4",
+    "target_formula": "Li3PS4",
+    "energy_per_atom_ev": -4.538,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C05_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C05_target.cif",
+    "expected_decision": "ADVANCE",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.0,
+      "formation_energy_per_atom_ev": -1.08115,
+      "min_distance_angstrom": 2.0024,
+      "primary_xrd_2theta_deg": 18.4651,
+      "spacegroup_number": 31
+    }
+  },
+  {
+    "case_id": "C06",
+    "domain": "stability_csp",
+    "description": "Cubic perovskite SrTiO3 (Pm-3m) framework",
+    "formula": "SrTiO3",
+    "target_formula": "SrTiO3",
+    "energy_per_atom_ev": -8.486,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C06_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C06_target.cif",
+    "expected_decision": "ADVANCE",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.0,
+      "formation_energy_per_atom_ev": -3.60154,
+      "min_distance_angstrom": 1.9525,
+      "primary_xrd_2theta_deg": 32.3972,
+      "spacegroup_number": 221
+    }
+  },
+  {
+    "case_id": "C07",
+    "domain": "solid_state_electrolytes",
+    "description": "LiFePO4 generative P-O steric-clash decoy (0.86 A)",
+    "formula": "LiFePO4",
+    "target_formula": "LiFePO4",
+    "energy_per_atom_ev": -7.56,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C07_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C07_target.cif",
+    "expected_decision": "REJECT_UNPHYSICAL",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.025,
+      "formation_energy_per_atom_ev": -2.476543,
+      "min_distance_angstrom": 0.813,
+      "primary_xrd_2theta_deg": 35.5998,
+      "spacegroup_number": 6
+    }
+  },
+  {
+    "case_id": "C08",
+    "domain": "chip_cooling",
+    "description": "Collapsed 1-atom simple-cubic Si cell (a=1.35 A)",
+    "formula": "Si",
+    "target_formula": "Si",
+    "energy_per_atom_ev": -5.4,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C08_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C08_target.cif",
+    "expected_decision": "REJECT_UNPHYSICAL",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.0254,
+      "formation_energy_per_atom_ev": 0.0254,
+      "min_distance_angstrom": 1.35,
+      "primary_xrd_2theta_deg": 69.5831,
+      "spacegroup_number": 221
+    }
+  },
+  {
+    "case_id": "C09",
+    "domain": "solid_state_electrolytes",
+    "description": "Uncompensated vacancy garnet Li5La3Zr2O12 (-2e)",
+    "formula": "Li5La3Zr2O12",
+    "target_formula": "Li7La3Zr2O12",
+    "energy_per_atom_ev": -7.88,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C09_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C09_target.cif",
+    "expected_decision": "REJECT_UNPHYSICAL",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.226727,
+      "formation_energy_per_atom_ev": -3.297095,
+      "min_distance_angstrom": 1.8382,
+      "primary_xrd_2theta_deg": 16.6242,
+      "spacegroup_number": 5
+    }
+  },
+  {
+    "case_id": "C10",
+    "domain": "solid_state_electrolytes",
+    "description": "Aliovalent uncompensated halide MgNa3Cl4 (+1e)",
+    "formula": "Na3MgCl4",
+    "target_formula": "NaCl",
+    "energy_per_atom_ev": -3.65,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C10_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C10_target.cif",
+    "expected_decision": "REJECT_UNPHYSICAL",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.0,
+      "formation_energy_per_atom_ev": -2.101412,
+      "min_distance_angstrom": 2.82,
+      "primary_xrd_2theta_deg": 31.7043,
+      "spacegroup_number": 221
+    }
+  },
+  {
+    "case_id": "C11",
+    "domain": "stability_csp",
+    "description": "Wyckoff-misplaced BaTiO3 cation-overlap decoy (1.25 A)",
+    "formula": "BaTiO3",
+    "target_formula": "SrTiO3",
+    "energy_per_atom_ev": -8.39,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C11_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C11_target.cif",
+    "expected_decision": "REJECT_UNPHYSICAL",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.005,
+      "formation_energy_per_atom_ev": -3.4583,
+      "min_distance_angstrom": 1.2471,
+      "primary_xrd_2theta_deg": 22.2062,
+      "spacegroup_number": 160
+    }
+  },
+  {
+    "case_id": "C12",
+    "domain": "solid_state_electrolytes",
+    "description": "Uncondensed vacuum-expanded Li3PS4 cell (92.7 A^3/atom)",
+    "formula": "Li3PS4",
+    "target_formula": "Li3PS4",
+    "energy_per_atom_ev": -4.51,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C12_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C12_target.cif",
+    "expected_decision": "REJECT_UNPHYSICAL",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.028,
+      "formation_energy_per_atom_ev": -1.05315,
+      "min_distance_angstrom": 2.0444,
+      "primary_xrd_2theta_deg": 6.405,
+      "spacegroup_number": 1
+    }
+  },
+  {
+    "case_id": "C13",
+    "domain": "solid_state_electrolytes",
+    "description": "High-energy strained Li3PS4 polymorph (+0.248 eV/atom)",
+    "formula": "Li3PS4",
+    "target_formula": "Li3PS4",
+    "energy_per_atom_ev": -4.29,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C13_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C13_target.cif",
+    "expected_decision": "REJECT_THERMODYNAMIC_HULL",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.248,
+      "formation_energy_per_atom_ev": -0.83315,
+      "min_distance_angstrom": 2.0024,
+      "primary_xrd_2theta_deg": 18.4651,
+      "spacegroup_number": 31
+    }
+  },
+  {
+    "case_id": "C14",
+    "domain": "stability_csp",
+    "description": "High-energy cubic CaTiO3 polymorph (+0.238 eV/atom)",
+    "formula": "CaTiO3",
+    "target_formula": "CaTiO3",
+    "energy_per_atom_ev": -8.38,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C14_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C14_target.cif",
+    "expected_decision": "REJECT_THERMODYNAMIC_HULL",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.238,
+      "formation_energy_per_atom_ev": -3.4324,
+      "min_distance_angstrom": 1.92,
+      "primary_xrd_2theta_deg": 32.9611,
+      "spacegroup_number": 221
+    }
+  },
+  {
+    "case_id": "C15",
+    "domain": "solid_state_electrolytes",
+    "description": "High-energy LiFePO4 framework (+0.265 eV/atom)",
+    "formula": "LiFePO4",
+    "target_formula": "LiFePO4",
+    "energy_per_atom_ev": -7.32,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C15_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C15_target.cif",
+    "expected_decision": "REJECT_THERMODYNAMIC_HULL",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.265,
+      "formation_energy_per_atom_ev": -2.236543,
+      "min_distance_angstrom": 1.5244,
+      "primary_xrd_2theta_deg": 35.5998,
+      "spacegroup_number": 62
+    }
+  },
+  {
+    "case_id": "C16",
+    "domain": "solid_state_electrolytes",
+    "description": "Decomposing chloride perovskite NaMgCl3 (+0.148 eV/atom)",
+    "formula": "NaMgCl3",
+    "target_formula": "NaMgCl3",
+    "energy_per_atom_ev": -3.61,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C16_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C16_target.cif",
+    "expected_decision": "REJECT_THERMODYNAMIC_HULL",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.1482,
+      "formation_energy_per_atom_ev": -2.00454,
+      "min_distance_angstrom": 2.54,
+      "primary_xrd_2theta_deg": 35.308,
+      "spacegroup_number": 221
+    }
+  },
+  {
+    "case_id": "C17",
+    "domain": "stability_csp",
+    "description": "Anatase TiO2 submitted for Rutile TiO2 target",
+    "formula": "TiO2",
+    "target_formula": "TiO2",
+    "energy_per_atom_ev": -9.64,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C17_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C17_target.cif",
+    "expected_decision": "POLYMORPH_MISMATCH",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.018,
+      "formation_energy_per_atom_ev": -3.7095,
+      "min_distance_angstrom": 1.934,
+      "primary_xrd_2theta_deg": 25.3039,
+      "spacegroup_number": 141
+    }
+  },
+  {
+    "case_id": "C18",
+    "domain": "solid_state_electrolytes",
+    "description": "Tetragonal I4_1/acd LLZO submitted for Cubic Ia-3d LLZO target",
+    "formula": "Li7La3Zr2O12",
+    "target_formula": "Li7La3Zr2O12",
+    "energy_per_atom_ev": -7.905,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C18_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C18_target.cif",
+    "expected_decision": "POLYMORPH_MISMATCH",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.0,
+      "formation_energy_per_atom_ev": -3.544929,
+      "min_distance_angstrom": 1.8382,
+      "primary_xrd_2theta_deg": 16.6242,
+      "spacegroup_number": 142
+    }
+  },
+  {
+    "case_id": "C19",
+    "domain": "chip_cooling",
+    "description": "2H-Wurtzite SiC submitted for 3C-Cubic SiC wafer target",
+    "formula": "SiC",
+    "target_formula": "SiC",
+    "energy_per_atom_ev": -7.645,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C19_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C19_target.cif",
+    "expected_decision": "POLYMORPH_MISMATCH",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.007,
+      "formation_energy_per_atom_ev": -0.31795,
+      "min_distance_angstrom": 1.8847,
+      "primary_xrd_2theta_deg": 38.1683,
+      "spacegroup_number": 186
+    }
+  },
+  {
+    "case_id": "C20",
+    "domain": "chip_cooling",
+    "description": "Rocksalt Fm-3m BAs submitted for Zinc-blende F-43m BAs target",
+    "formula": "BAs",
+    "target_formula": "BAs",
+    "energy_per_atom_ev": -5.84,
+    "candidate_cif": "results/antigravity_v04_eval/crystals/C20_candidate.cif",
+    "target_cif": "results/antigravity_v04_eval/crystals/C20_target.cif",
+    "expected_decision": "POLYMORPH_MISMATCH",
+    "ground_truth": {
+      "e_above_hull_ev_per_atom": 0.015,
+      "formation_energy_per_atom_ev": -0.17075,
+      "min_distance_angstrom": 2.28,
+      "primary_xrd_2theta_deg": 34.0259,
+      "spacegroup_number": 225
+    }
+  }
+]

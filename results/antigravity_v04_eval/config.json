@@ -1,0 +1,19 @@
+{
+  "benchmark": "materials-intelligence v0.4 20-crystal solid-state skills ablation",
+  "status": "pre-registered",
+  "external_llm_api_key_present": false,
+  "arms_evaluated": {
+    "arm_a_formula_heuristic": "Deterministic composition/oxi-state/energy-sign heuristic baseline (no 3D structure, hull LP, or XRD)",
+    "arm_b_naive_script": "Naive geometry & elemental-formation script (off-diagonal d<0.80 A, E_form<=0 without competing phases, naive Bragg d_max)",
+    "arm_c_antigravity_skills": "Full 4-skill Antigravity Solid-State Materials Science pipeline (validate_structure -> evaluate_hull -> simulate_xrd -> evaluate_gate)"
+  },
+  "tolerances": {
+    "e_above_hull_abs_tol_ev_per_atom": 0.005,
+    "min_distance_abs_tol_angstrom": 0.01,
+    "primary_xrd_2theta_abs_tol_deg": 0.15,
+    "spacegroup_exact_match": true
+  },
+  "wavelength_angstrom": 1.5406,
+  "git_commit_at_start": "7321ec327621982fd8785ea251a5d1571d89f482",
+  "timestamp_utc": "2026-12-08T23:09:31.912982+00:00"
+}

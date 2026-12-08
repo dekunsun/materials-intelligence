@@ -1,0 +1,30 @@
+{
+  "skill": "rd-campaign-decision-gate",
+  "version": "0.4.0",
+  "mode": "candidate_triage",
+  "decision": "STOP_LINE",
+  "triage_label": "POLYMORPH_MISMATCH",
+  "rationale": "Crystal geometry is physical, but simulated Cu-Kalpha XRD mismatches target polymorph (primary delta=2.1304 deg, recall=0.0).",
+  "evidence_summary": {
+    "structure_verdict": "PASS",
+    "xrd_verdict": "POLYMORPH_MISMATCH",
+    "primary_peak_delta_deg": 2.1304,
+    "peak_match_recall": 0.0,
+    "profile_cosine_similarity": 0.0148
+  },
+  "provenance": {
+    "input_sha256": {
+      "validator_json": "365ced2c4a7a8117688456ae1e6737706bcb86d7bd230ba22351bcbb78b5d1bd",
+      "hull_json": "31837535bdf662ff4f5b9a1072f61b1fb7576b564f65c5ee7a5f780055a780b8",
+      "xrd_json": "e62230adf68cfd4acd04fc3ad42b912d57cfe421c66759e6710c898619aca5a1"
+    },
+    "script_sha256": "1bae5477b1a3396e9dc7e6f1aecf48f44dd53c08b0dda81990b633b343ba02a9",
+    "reproduction_level": "re-score",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1"
+    },
+    "timestamp_utc": "2026-12-08T23:09:51.925165+00:00"
+  }
+}

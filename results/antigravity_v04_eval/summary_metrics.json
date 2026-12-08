@@ -1,0 +1,84 @@
+{
+  "benchmark": "materials-intelligence v0.4 20-crystal R&D decision-quality ablation",
+  "external_llm_api_key_present": false,
+  "n_crystals": 20,
+  "ground_truth_class_counts": {
+    "ADVANCE": 6,
+    "REJECT_UNPHYSICAL": 6,
+    "REJECT_THERMODYNAMIC_HULL": 4,
+    "POLYMORPH_MISMATCH": 4
+  },
+  "arms": {
+    "arm_a_formula_heuristic": {
+      "n_crystals": 20,
+      "decision_correct_count": 8,
+      "decision_accuracy": 0.4,
+      "false_positive_spend_count": 11,
+      "false_positive_spend_rate": 0.7857,
+      "valid_recall_count": 6,
+      "valid_discovery_recall": 1.0,
+      "exact_e_above_hull_count": 9,
+      "exact_e_above_hull_rate": 0.45,
+      "exact_min_distance_count": 0,
+      "exact_min_distance_rate": 0.0,
+      "exact_xrd_2theta_count": 0,
+      "exact_xrd_2theta_rate": 0.0,
+      "exact_spacegroup_count": 0,
+      "exact_spacegroup_rate": 0.0
+    },
+    "arm_b_naive_script": {
+      "n_crystals": 20,
+      "decision_correct_count": 8,
+      "decision_accuracy": 0.4,
+      "false_positive_spend_count": 10,
+      "false_positive_spend_rate": 0.7143,
+      "valid_recall_count": 6,
+      "valid_discovery_recall": 1.0,
+      "exact_e_above_hull_count": 10,
+      "exact_e_above_hull_rate": 0.5,
+      "exact_min_distance_count": 20,
+      "exact_min_distance_rate": 1.0,
+      "exact_xrd_2theta_count": 2,
+      "exact_xrd_2theta_rate": 0.1,
+      "exact_spacegroup_count": 5,
+      "exact_spacegroup_rate": 0.25
+    },
+    "arm_c_antigravity_skills": {
+      "n_crystals": 20,
+      "decision_correct_count": 20,
+      "decision_accuracy": 1.0,
+      "false_positive_spend_count": 0,
+      "false_positive_spend_rate": 0.0,
+      "valid_recall_count": 6,
+      "valid_discovery_recall": 1.0,
+      "exact_e_above_hull_count": 20,
+      "exact_e_above_hull_rate": 1.0,
+      "exact_min_distance_count": 20,
+      "exact_min_distance_rate": 1.0,
+      "exact_xrd_2theta_count": 20,
+      "exact_xrd_2theta_rate": 1.0,
+      "exact_spacegroup_count": 20,
+      "exact_spacegroup_rate": 1.0
+    }
+  },
+  "timing": {
+    "in_process_20_crystal_3_arm_total_seconds": 20.228,
+    "warm_uv_run_4_skill_subprocess_chain_1_crystal_seconds": 8.097
+  },
+  "provenance": {
+    "script": "evals/run_skills_ablation.py",
+    "script_sha256": "97b1f7cab249e6f60e72f7a32c68190c2b5b4376e1cee820079e39648a4ed427",
+    "reference_hull_sha256": "e186e3d73c7bc4e844262602ff211dc1ea29b08d24184c09250eb95536b5f40e",
+    "git_commit": "7321ec327621982fd8785ea251a5d1571d89f482",
+    "packages": {
+      "python": "3.12.16",
+      "pymatgen": "2026.10.24",
+      "spglib": "2.8.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2"
+    },
+    "timestamp_utc": "2026-12-08T23:09:52.142769+00:00"
+  }
+}

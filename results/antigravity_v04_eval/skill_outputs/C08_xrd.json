@@ -1,0 +1,111 @@
+{
+  "skill": "xrd-pattern-check",
+  "version": "0.4.0",
+  "verdict": "POLYMORPH_MISMATCH",
+  "rd_gate_action": "POLYMORPH_MISMATCH",
+  "structure_summary": {
+    "reduced_formula": "Si",
+    "num_sites": 1,
+    "volume_ang3": 2.4604
+  },
+  "diffraction_settings": {
+    "wavelength_angstrom": 1.5406,
+    "wavelength_arg": "1.5406",
+    "two_theta_range_deg": [
+      5.0,
+      90.0
+    ],
+    "total_reflections_in_range": 1
+  },
+  "primary_peak": {
+    "two_theta_deg": 69.5831,
+    "relative_intensity": 100.0,
+    "d_hkl_angstrom": 1.35,
+    "hkls": [
+      {
+        "hkl": [
+          1,
+          0,
+          0
+        ],
+        "multiplicity": 6
+      }
+    ]
+  },
+  "top_peaks": [
+    {
+      "two_theta_deg": 69.5831,
+      "relative_intensity": 100.0,
+      "d_hkl_angstrom": 1.35,
+      "hkls": [
+        {
+          "hkl": [
+            1,
+            0,
+            0
+          ],
+          "multiplicity": 6
+        }
+      ]
+    }
+  ],
+  "target_verification": {
+    "tolerance_deg": 0.15,
+    "target_primary_two_theta_deg": 28.4421,
+    "simulated_primary_two_theta_deg": 69.5831,
+    "primary_peak_delta_deg": 41.141,
+    "major_target_peaks_count": 5,
+    "matched_major_peaks_count": 0,
+    "peak_match_recall": 0.0,
+    "profile_cosine_similarity": 0.0023,
+    "peak_comparisons": [
+      {
+        "target_two_theta_deg": 28.4421,
+        "target_intensity": 100.0,
+        "nearest_sim_two_theta_deg": 69.5831,
+        "delta_deg": 41.141,
+        "matched": false
+      },
+      {
+        "target_two_theta_deg": 47.3023,
+        "target_intensity": 66.66,
+        "nearest_sim_two_theta_deg": 69.5831,
+        "delta_deg": 22.2808,
+        "matched": false
+      },
+      {
+        "target_two_theta_deg": 56.1218,
+        "target_intensity": 39.59,
+        "nearest_sim_two_theta_deg": 69.5831,
+        "delta_deg": 13.4613,
+        "matched": false
+      },
+      {
+        "target_two_theta_deg": 76.3754,
+        "target_intensity": 16.34,
+        "nearest_sim_two_theta_deg": 69.5831,
+        "delta_deg": 6.7923,
+        "matched": false
+      },
+      {
+        "target_two_theta_deg": 88.0292,
+        "target_intensity": 23.49,
+        "nearest_sim_two_theta_deg": 69.5831,
+        "delta_deg": 18.4461,
+        "matched": false
+      }
+    ]
+  },
+  "provenance": {
+    "input_path": "/home/antigravity/materials-intelligence/results/antigravity_v04_eval/crystals/C08_candidate.cif",
+    "input_sha256": "b701f065d8e6c7ec8ae6d404a2aed29904180f7b5c4226f565a47bccc0b882bd",
+    "target_sha256": "442ea4fe9542c980387d1c91b05bab826102ed4b451ad774b206391498cdbd39",
+    "script_sha256": "846bf41fd18d970150435b7a8debfe129bdda54350933fb55f57fda8c4f6be47",
+    "reproduction_level": "forward-simulation",
+    "packages": {
+      "pymatgen": "2026.10.24",
+      "numpy": "2.5.5"
+    },
+    "timestamp_utc": "2026-12-08T23:09:38.787582+00:00"
+  }
+}

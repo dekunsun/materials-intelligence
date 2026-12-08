@@ -1,0 +1,186 @@
+{
+  "skill": "xrd-pattern-check",
+  "version": "0.4.0",
+  "verdict": "MATCH",
+  "rd_gate_action": "CONFIRM_POLYMORPH",
+  "structure_summary": {
+    "reduced_formula": "Si",
+    "num_sites": 8,
+    "volume_ang3": 160.1915
+  },
+  "diffraction_settings": {
+    "wavelength_angstrom": 1.5406,
+    "wavelength_arg": "1.5406",
+    "two_theta_range_deg": [
+      5.0,
+      90.0
+    ],
+    "total_reflections_in_range": 6
+  },
+  "primary_peak": {
+    "two_theta_deg": 28.4421,
+    "relative_intensity": 100.0,
+    "d_hkl_angstrom": 3.13559,
+    "hkls": [
+      {
+        "hkl": [
+          1,
+          1,
+          1
+        ],
+        "multiplicity": 8
+      }
+    ]
+  },
+  "top_peaks": [
+    {
+      "two_theta_deg": 28.4421,
+      "relative_intensity": 100.0,
+      "d_hkl_angstrom": 3.13559,
+      "hkls": [
+        {
+          "hkl": [
+            1,
+            1,
+            1
+          ],
+          "multiplicity": 8
+        }
+      ]
+    },
+    {
+      "two_theta_deg": 47.3023,
+      "relative_intensity": 66.662,
+      "d_hkl_angstrom": 1.92015,
+      "hkls": [
+        {
+          "hkl": [
+            2,
+            2,
+            0
+          ],
+          "multiplicity": 12
+        }
+      ]
+    },
+    {
+      "two_theta_deg": 56.1218,
+      "relative_intensity": 39.595,
+      "d_hkl_angstrom": 1.63751,
+      "hkls": [
+        {
+          "hkl": [
+            3,
+            1,
+            1
+          ],
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "two_theta_deg": 88.0292,
+      "relative_intensity": 23.488,
+      "d_hkl_angstrom": 1.1086,
+      "hkls": [
+        {
+          "hkl": [
+            4,
+            2,
+            2
+          ],
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "two_theta_deg": 76.3754,
+      "relative_intensity": 16.34,
+      "d_hkl_angstrom": 1.24596,
+      "hkls": [
+        {
+          "hkl": [
+            3,
+            3,
+            1
+          ],
+          "multiplicity": 24
+        }
+      ]
+    },
+    {
+      "two_theta_deg": 69.1293,
+      "relative_intensity": 10.714,
+      "d_hkl_angstrom": 1.35775,
+      "hkls": [
+        {
+          "hkl": [
+            4,
+            0,
+            0
+          ],
+          "multiplicity": 6
+        }
+      ]
+    }
+  ],
+  "target_verification": {
+    "tolerance_deg": 0.15,
+    "target_primary_two_theta_deg": 28.4421,
+    "simulated_primary_two_theta_deg": 28.4421,
+    "primary_peak_delta_deg": 0.0,
+    "major_target_peaks_count": 5,
+    "matched_major_peaks_count": 5,
+    "peak_match_recall": 1.0,
+    "profile_cosine_similarity": 1.0,
+    "peak_comparisons": [
+      {
+        "target_two_theta_deg": 28.4421,
+        "target_intensity": 100.0,
+        "nearest_sim_two_theta_deg": 28.4421,
+        "delta_deg": 0.0,
+        "matched": true
+      },
+      {
+        "target_two_theta_deg": 47.3023,
+        "target_intensity": 66.66,
+        "nearest_sim_two_theta_deg": 47.3023,
+        "delta_deg": 0.0,
+        "matched": true
+      },
+      {
+        "target_two_theta_deg": 56.1218,
+        "target_intensity": 39.59,
+        "nearest_sim_two_theta_deg": 56.1218,
+        "delta_deg": 0.0,
+        "matched": true
+      },
+      {
+        "target_two_theta_deg": 76.3754,
+        "target_intensity": 16.34,
+        "nearest_sim_two_theta_deg": 76.3754,
+        "delta_deg": 0.0,
+        "matched": true
+      },
+      {
+        "target_two_theta_deg": 88.0292,
+        "target_intensity": 23.49,
+        "nearest_sim_two_theta_deg": 88.0292,
+        "delta_deg": 0.0,
+        "matched": true
+      }
+    ]
+  },
+  "provenance": {
+    "input_path": "/home/antigravity/materials-intelligence/results/antigravity_v04_eval/crystals/C03_candidate.cif",
+    "input_sha256": "442ea4fe9542c980387d1c91b05bab826102ed4b451ad774b206391498cdbd39",
+    "target_sha256": "442ea4fe9542c980387d1c91b05bab826102ed4b451ad774b206391498cdbd39",
+    "script_sha256": "846bf41fd18d970150435b7a8debfe129bdda54350933fb55f57fda8c4f6be47",
+    "reproduction_level": "forward-simulation",
+    "packages": {
+      "pymatgen": "2026.10.24",
+      "numpy": "2.5.5"
+    },
+    "timestamp_utc": "2026-12-08T23:09:38.196880+00:00"
+  }
+}

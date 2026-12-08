@@ -1,0 +1,51 @@
+{
+  "skill": "phase-stability-hull",
+  "version": "0.4.0",
+  "verdict": "STABLE",
+  "stability_tier": "stable",
+  "rd_gate_action": "ADVANCE",
+  "candidate": {
+    "input_formula": "TiO2",
+    "reduced_formula": "TiO2",
+    "chemical_system": "O-Ti",
+    "num_atoms_in_formula": 3.0,
+    "energy_per_atom_ev": -9.64
+  },
+  "thermodynamics": {
+    "e_above_hull_ev_per_atom": 0.018,
+    "e_signed_vs_competing_hull_ev_per_atom": 0.018,
+    "formation_energy_per_atom_ev": -3.7095,
+    "is_new_or_tied_hull_vertex": false,
+    "competing_entries_in_chemsys": 5,
+    "stable_hull_phases_in_chemsys": [
+      "O2",
+      "Ti",
+      "Ti2O3",
+      "TiO",
+      "TiO2"
+    ],
+    "decomposition_vs_competing_hull": [
+      {
+        "phase_name": "rutile-TiO2",
+        "reduced_formula": "TiO2",
+        "fraction": 1.0,
+        "energy_per_atom_ev": -9.658
+      }
+    ]
+  },
+  "thresholds_ev_per_atom": {
+    "stable_max": 0.025,
+    "metastable_max": 0.1
+  },
+  "provenance": {
+    "reference_path": "/home/antigravity/materials-intelligence/skills/phase-stability-hull/references/reference_phases_dft.json",
+    "reference_sha256": "e186e3d73c7bc4e844262602ff211dc1ea29b08d24184c09250eb95536b5f40e",
+    "candidate_json_sha256": null,
+    "script_sha256": "1678b1b1ee67af6d264ee61ae02b56ad4a1051b9b4fc37136b4755c1d19fbc02",
+    "reproduction_level": "forward-simulation",
+    "packages": {
+      "pymatgen": "2026.10.24"
+    },
+    "timestamp_utc": "2026-12-08T23:09:47.457164+00:00"
+  }
+}
