@@ -1,0 +1,10 @@
+{
+  "author": {
+    "name": "Dekun Sun"
+  },
+  "description": "Deterministic solid-state materials science skills for crystal structure sanity validation, thermodynamic convex-hull phase stability, powder XRD polymorph verification, and R&D campaign decision gates.",
+  "license": "MIT",
+  "name": "materials-intelligence",
+  "repository": "https://github.com/dekunsun/materials-intelligence",
+  "version": "0.4.0"
+}
