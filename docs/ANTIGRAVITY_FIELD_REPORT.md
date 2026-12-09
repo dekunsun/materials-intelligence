@@ -13,7 +13,7 @@
 > [!IMPORTANT]
 > **Why Brownfield Scientific Migration Matters:** Toy greenfield prompts rarely stress an AI coding platform's ecosystem seams. Real scientific R&D repositories—such as `materials-intelligence`, which combines pre-registered statistical gates, SHA-256 artifact provenance, three incompatible Python/dependency eras (`Python 3.8 + torch 1.9` GPU retraining, `Python 3.12 + pymatgen 2026.10` analysis, and `Python 3.14` upstream `matbench-discovery`), and strict anti-hallucination physics rules—expose the exact migration, packaging, and runtime friction that external research labs and enterprise plugin partners encounter on Day 1.
 
-* **Migration Verdict:** **Net capability upgrade achieved end-to-end on local branch `feat/v0.4-antigravity-skills`** (commits `5176e0d`, `7321ec3`, `baf9fc5`), preserving 100% of `v0.3` tests and results without modification while adding `GEMINI.md`, `plugin.json`, four PEP 723 solid-state materials skills (`34/34` contract assertions passing), and a 20-crystal R&D decision-quality ablation (`100.0%` triage accuracy, `0.0%` false-positive synthesis spend vs. `71.4%–78.6%` false-positive spend in unvalidated baselines). Nine concrete P0–P2 DX, client-UX, and ecosystem gaps (`INC-MI-01` through `INC-MI-09`) were isolated across layers `01`–`08`.
+* **Migration Verdict:** **Net capability upgrade achieved end-to-end on local branch `feat/v0.4-antigravity-skills`** (commits `5176e0d`, `7321ec3`, `baf9fc5`), preserving 100% of `v0.3` tests and results without modification while adding `GEMINI.md`, `plugin.json`, four PEP 723 solid-state materials skills (`34/34` contract assertions passing), and a 20-crystal R&D decision-quality ablation (`100.0%` triage accuracy, `0.0%` false-positive synthesis spend vs. `71.4%–78.6%` false-positive spend in unvalidated baselines). Ten concrete P0–P2 DX, client-UX, architectural-isolation, and ecosystem gaps (`INC-MI-01` through `INC-MI-10`) were isolated across layers `01`–`08`.
 * **Where Antigravity + `science-skills` Packaging Outperformed Baseline (`Positive Delta`):**
   1. **Zero-Conflict Multi-Era Dependency Isolation (`uv run` + PEP 723):** Self-contained `# /// script` headers completely decouple modern `Python 3.12` + `pymatgen 2026.10.24` skills from legacy `Python 3.8` + `torch 1.9.0` (`src/csp/requirements-equicsp.txt`) without polluting global interpreter state.
   2. **Elimination of False-Positive R&D Synthesis Spend (`0/14` vs. `10–11/14`):** Wrapping `SpacegroupAnalyzer`, periodic steric-clash/bond-valence checks, `PhaseDiagram` linear programming, and Cu-Kα `XRDCalculator` into `--output` JSON skill contracts raised 4-class crystal triage accuracy from **`40.0%`** (Arm A formula heuristic & Arm B naive geometry script) to **`100.0%`** (Arm C Antigravity Skills) across 20 realistic candidate structures.
@@ -21,7 +21,7 @@
 * **Top 4 Actionable Product & Partner Program Recommendations:**
   1. **`[P0 · 02 Migration / 08 Trust]`** Ship `antigravity init --from-claude` (and an IDE workspace banner when `CLAUDE.md` exists without `GEMINI.md`) that ports repository guardrails while **stripping harness-specific commit trailers** (`Co-Authored-By: Claude <noreply@anthropic.com>`).
   2. **`[P0 · 07 Plugin & Ecosystem / 08 Trust]`** Publish an official `antigravity skills lint` CLI implementing Tier-1 (frontmatter, `--output` schema, `plugin.json`), Tier-2 (domain physics golden fixtures), and cold-cache `uv` timeout profiling—plus unify `<repo>/skills/` (Marketplace plugin layout) with `<repo>/.agents/skills/` (local workspace discovery).
-  3. **`[P1 · 07 Plugin & Ecosystem / 04 Agent Harness]`** Support **in-session OAuth plugin credential hot-reload** (eliminating the isolated-VM dead-end where connecting GitHub mid-session still leaves the active workspace unable to `git push`), add a **"Copy OAuth URL"** fallback on `<plugin-card>` to bypass macOS Safari WebKit long-thread hangs, and clarify background subagent threads vs. top-level sidebar sessions in the UI.
+  3. **`[P1 · 07 Plugin & Ecosystem / 04 Agent Harness / 05 Infra]`** Bridge the cloud-VM vs. local-CLI gap (relative to Claude Code's shared local filesystem) via **in-session OAuth plugin credential hot-reload**, a 1-click **"Handoff / Fork Workspace Snapshot to New Chat"** action (eliminating manual `153 KB` patch download/upload across isolated VMs), and a **"Copy OAuth URL"** fallback on `<plugin-card>` to bypass macOS Safari WebKit long-thread hangs.
   4. **`[P1 · 05 Infrastructure / 07 Ecosystem]`** Deduplicate PEP 723 `uv` script environments by **dependency-hash** (or support shared plugin-level `--batch` invocation) so four `pymatgen` skills in one plugin do not build duplicate 39-package (`458 MiB`) environments or pay `1.92s` import overhead per crystal in high-throughput screening loops.
 
 ---
@@ -34,7 +34,7 @@
 | **`W2`** | **Partner Plugin Packaging (`google-deepmind/science-skills` v1.4.0 Spec):** Authored [`plugin.json`](../plugin.json) and 4 PEP 723 `uv run` skills (`cif-structure-validator`, `phase-stability-hull`, `xrd-pattern-check`, `rd-campaign-decision-gate`). | [`plugin.json`](../plugin.json), `skills/*` (`7321ec3`) | `05 Infrastructure`, `07 Plugin & Ecosystem` |
 | **`W3`** | **Automated Physics & Statistical Contract Verification:** Built [`tests/check_antigravity_skills.py`](../tests/check_antigravity_skills.py) testing all 4 skills against steric clashes, 1-atom collapsed cells, aliovalent defects, multi-phase convex hulls, Bragg reflections, and committed `v0.3` CSP/thermal/battery runs (`34/34` checks). | [`tests/check_antigravity_skills.py`](../tests/check_antigravity_skills.py) (`7321ec3`) | `03 Model`, `04 Harness`, `08 Trust` |
 | **`W4`** | **20-Crystal R&D Decision-Quality Ablation Benchmark:** Built [`evals/run_skills_ablation.py`](../evals/run_skills_ablation.py) comparing Arm A (Formula Heuristic), Arm B (Naive Geometry Script), and Arm C (Antigravity Materials Skills) across 20 crystals (`C01`–`C20`). | [`results/antigravity_v04_eval/`](../results/antigravity_v04_eval/REPORT.md) (`baf9fc5`) | `03 Model`, `05 Infrastructure`, `06 Entitlement`, `08 Trust` |
-| **`W5`** | **Ecosystem Telemetry, Subagent UX & OAuth Handoff Synthesis:** Profiled cold vs. warm `uv run` latencies, tested parallel subagent delegation and mid-session GitHub OAuth onboarding, and synthesized 9 structured 10+1-field incident records. | [`docs/ANTIGRAVITY_FIELD_REPORT.md`](ANTIGRAVITY_FIELD_REPORT.md) | `01`–`08` (Full Stack) |
+| **`W5`** | **Ecosystem Telemetry, Subagent UX & Cross-VM OAuth Handoff Synthesis:** Profiled cold vs. warm `uv run` latencies, contrasted Antigravity's per-conversation isolated VM model against Claude Code's shared-host CLI model, and synthesized 10 structured 10+1-field incident records. | [`docs/ANTIGRAVITY_FIELD_REPORT.md`](ANTIGRAVITY_FIELD_REPORT.md) | `01`–`08` (Full Stack) |
 
 ---
 
@@ -72,6 +72,15 @@
 | **`W-04`** | `W3` | Ad-hoc evaluation of `v0.3` results risks drifting from pre-registered statistical rules (`Somers' D`, cluster bootstrap CIs, `family_rule` baseline). | `rd-campaign-decision-gate` wraps `csp_extrapolation`, `thermal_reality_check`, and `battery_campaign` directly over committed `v0.3` `results/`. | **100% agreement** with all `v0.3` board decisions (`D01`–`D10`) in single deterministic CLI calls (`5.90s` first run, `<0.4s` warm). |
 | **`W-05`** | `W2 / W3` | Subtle input defects (GGA vs. GGA+U `FeO` reference mixing; ITA Origin Choice 1 vs. 2 fractional coordinates) silently corrupt scientific conclusions. | Composable validator + hull contract tests (`tests/check_antigravity_skills.py`) immediately fail with actionable diagnostic flags (`STERIC_CLASH`, `e_above_hull`). | Caught **2 real scientific parameterization defects** (`INC-MI-05`, `INC-MI-06`) prior to benchmark freeze. |
 
+### 4.2 Architectural Paradigm Contrast: Claude Code (Shared Local Host) vs. Antigravity Remote Agents (Isolated Cloud VMs)
+
+| Architectural Dimension | Claude Code (`CLAUDE.md` Local Host CLI) | Google Antigravity Remote Agents (`GEMINI.md` Cloud VM) | Security / Reproducibility Advantage in Antigravity | Resulting Migration Friction Captured |
+| :--- | :--- | :--- | :--- | :--- |
+| **Filesystem & Multi-Session State** | Runs directly on the developer's local host disk; opening a second `claude` terminal tab in the same directory shares all uncommitted & unpushed commits immediately. | Each top-level `+ New Chat` provisions a fresh, strictly isolated Ubuntu 24.04 VM (`Nothing is shared with the user's other conversations`). | Zero laptop pollution; autonomous background packages (`apt-get`, `uv`) and multi-repo edits cannot corrupt host state. | **No native cross-session disk handoff (`INC-MI-10`)**: moving unpushed commits to a new top-level session requires manual `.patch` / `.sh` download & re-upload. |
+| **Credential & OAuth Lifecycle** | Reads live local OS credentials (`~/.gitconfig`, `gh auth`, SSH agent, macOS Keychain); authenticating in another tab works on the very next command. | Injects zero-trust egress proxy token stand-ins (`/opt/antigravity/tokens`) so raw OAuth secrets never enter the VM shell. | Eliminates credential exfiltration risk from untrusted scientific dependencies or prompt injection. | **Snapshot-at-boot deadlock (`INC-MI-08`)**: connecting GitHub OAuth mid-session does not hot-reload into the active VM where code was written. |
+| **Concurrency & Window Model** | Developers spawn explicit OS terminal windows/panes (or `git worktree` dirs) with full visual parity per agent. | `invoke_subagent` (`TypeName: "self"`) shares the parent VM invisibly inside the parent thread (`conversation://`), whereas `+ New Chat` opens a disconnected VM. | Enables zero-setup parallel background delegation without git merge conflicts on separate subdirectories. | **Mental-model split (`INC-MI-09`, `INC-MI-10`)**: subagents share the disk (and stale OAuth state) without a window, while new windows get new OAuth state without the disk. |
+| **Programmatic Session Chaining** | Local shell scripts (`claude -p`) can invoke fresh sessions directly against arbitrary-sized local repos or patch bundles. | `create_trigger` (`resume_current_conversation: false`) spawns a fresh top-level conversation on an empty VM with an `8,000`-character prompt limit. | Bounded, auditable cloud scheduling independent of whether the user's laptop stays awake. | **Agent cannot self-handoff (`INC-MI-10`)**: `153 KB` git patch bundles exceed the `8,000`-char trigger ceiling and cannot cross isolated VM disks. |
+
 ---
 
 ## 5. Empirical Benchmark Summary (`W4`: 20-Crystal Ablation & `uv` Latency Telemetry)
@@ -100,17 +109,17 @@
 
 ---
 
-## 6. Structured Friction Log (10+1-Field Evidence Records, `INC-MI-01` – `INC-MI-09`)
+## 6. Structured Friction Log (10+1-Field Evidence Records, `INC-MI-01` – `INC-MI-10`)
 
 ### Incident Summary Matrix
 
 | Attribution Layer | P0 (Blocker / Scientific Risk) | P1 (High Friction) | P2 (Papercut) | Incident IDs |
 | :--- | :---: | :---: | :---: | :--- |
 | `01 Discovery & Documentation` | 0 | 0 | 0 | *(Secondary on `INC-MI-01`, `INC-MI-03`, `INC-MI-07`, `INC-MI-09`)* |
-| `02 Migration & Compatibility` | 1 | 1 | 0 | `INC-MI-01`, `INC-MI-02` |
+| `02 Migration & Compatibility` | 1 | 1 | 0 | `INC-MI-01`, `INC-MI-02` *(Secondary on `INC-MI-10`)* |
 | `03 Model Capability` | 0 | 1 | 0 | `INC-MI-06` *(Secondary on `INC-MI-05`)* |
-| `04 Agent Harness` | 0 | 0 | 1 | `INC-MI-09` *(Evaluated & ruled out in `INC-MI-06`; secondary on `INC-MI-07`, `INC-MI-08`)* |
-| `05 Infrastructure` | 0 | 1 | 0 | `INC-MI-04` *(Secondary on `INC-MI-02`, `INC-MI-08`)* |
+| `04 Agent Harness` | 0 | 1 | 1 | `INC-MI-09`, `INC-MI-10` *(Evaluated & ruled out in `INC-MI-06`; secondary on `INC-MI-07`, `INC-MI-08`)* |
+| `05 Infrastructure` | 0 | 1 | 0 | `INC-MI-04` *(Secondary on `INC-MI-02`, `INC-MI-08`, `INC-MI-10`)* |
 | `06 Entitlement & Quota` | 0 | 0 | 1 | `INC-MI-07` |
 | `07 Plugin & Ecosystem` | 0 | 2 | 0 | `INC-MI-03`, `INC-MI-08` *(Secondary on `INC-MI-04`, `INC-MI-05`)* |
 | `08 Trust & Governance` | 1 | 0 | 0 | `INC-MI-05` *(Secondary on `INC-MI-01`, `INC-MI-06`)* |
@@ -288,13 +297,32 @@
 
 ---
 
+### `INC-MI-10`: `[P1]` Cross-Session VM Disk Isolation & `8,000`-Char Trigger Cap Prevent Agent-Assisted Workspace Handoff (Architectural Divergence vs. Claude Code Shared Host State)
+
+| Field | Recorded Evidence |
+| :--- | :--- |
+| **Task** | `W5` — User asked *"你能自己开一个新对话，做这件事情吗"* so the agent could automatically spawn a new GitHub-authenticated top-level conversation and push the `153 KB` multi-repo patch bundle (`sync_both_repos_to_main.sh`) without manual download/upload. |
+| **Environment** | Google Antigravity Remote Agents (`Nothing is shared with the user's other conversations`, `create_trigger` `prompt` cap `8,000` chars) contrasted against Claude Code local-host CLI (`shared host working tree + live OS credentials`). |
+| **Expected** | Developers migrating from Claude Code expect a second conversation/session on the same project—or an agent-initiated session handoff—to access the existing uncommitted/unpushed repository state without manually downloading files to their laptop and dragging them back into a new chat box. |
+| **Actual** | Unlike Claude Code—where every terminal tab shares the local filesystem and live `~/.gitconfig` / `gh auth` credentials—Antigravity isolates each top-level `+ New Chat` in its own ephemeral cloud VM for security and reproducibility. Consequently: (1) `invoke_subagent` shares the current VM disk (`/home/antigravity`) *and* its stale pre-OAuth `Connected plugins: none` snapshot; (2) `create_trigger` (`resume_current_conversation: false`) can start a fresh top-level conversation with the newly connected GitHub OAuth token, *but* boots an empty VM disk and restricts `prompt` payloads to `8,000` characters (`19×` smaller than the `153,279`-byte `sync_both_repos_to_main.sh` patch script). Neither tool path allows automated cross-session workspace handoff. |
+| **Evidence** | User prompts (`2026-12-08T16:35:09-08:00` & `16:37:28-08:00`); `export_patches/sync_both_repos_to_main.sh` (`153,279` bytes vs. `create_trigger` `8,000`-character schema limit); platform isolation rule (`Nothing is shared with the user's other conversations`). |
+| **Reproduction** | 1. Author >100 KB of multi-commit changes in a Remote Agent VM started prior to GitHub OAuth connection. 2. Connect GitHub OAuth on the account. 3. Attempt to delegate `git push` automatically via either `invoke_subagent` (lacks new OAuth token) or `create_trigger` with `resume_current_conversation: false` (new VM lacks `/home/antigravity` files and rejects >8,000-char payloads). |
+| **Impact** | **High workflow-continuity friction (`P1`) for Claude Code / Cursor migrants**: Forces a manual 3-step human relay (download `.sh` bundle from VM A → open `+ New Chat` VM B → drag-and-drop upload `.sh` bundle to run `git am && git push`). |
+| **Workaround** | Packaged both repositories' fast-forward commit chains into a single idempotent `153 KB` script (`export_patches/sync_both_repos_to_main.sh`) verified via clean temporary-clone `git am` prior to user upload into `+ New Chat`. |
+| **Attribution** | **`04 Agent Harness`** (secondary: `05 Infrastructure`, `02 Migration & Compatibility`) |
+| **Owner Team Hypothesis** | **Remote Agents Orchestration & Workspace Snapshot Team** — add an explicit, user-approved **"Fork / Handoff Workspace Snapshot to New Chat"** primitive (or shared cloud volume mount option) that clones `/home/antigravity` into a newly authenticated top-level session while preserving default VM isolation across unrelated chats. |
+| **Status** | `Reproduced Live — Architectural Contrast vs. Claude Code Documented` |
+| **Recommended Lever & Exit Metric** | Ship 1-click / agent-proposable `"Continue in New Chat with Workspace Snapshot"` handoff (refreshing plugin OAuth bindings while carrying disk state). *Exit metric:* `0` manual file download/re-upload relays across session transitions. |
+
+---
+
 ## 7. Prioritized Product & Partner Program Roadmap
 
 | Priority | Initiative | Target Layer(s) | Effort | Concrete Deliverable & Measurable Exit Criteria |
 | :---: | :--- | :---: | :---: | :--- |
 | **`P0`** | **Sanitized Brownfield Rule Importer (`antigravity init --from-claude`)** | `02`, `08`, `01` | Low | CLI & IDE banner detecting `CLAUDE.md` / `.cursorrules`, generating `GEMINI.md`, preserving `git config` / frozen-path hashes, and **stripping cross-vendor `Co-Authored-By` trailers** (`INC-MI-01`). *Exit:* `<60s` migration, `0` false attribution commits. |
 | **`P0`** | **`antigravity skills lint` (Tier-1 Schema + Tier-2 Scientific Control Runner)** | `07`, `08`, `05` | Medium | Official partner validator checking `plugin.json`, `SKILL.md` frontmatter, PEP 723 cold-cache build time, `--output` JSON provenance, and mandatory positive/negative domain control fixtures (`INC-MI-05`). *Exit:* `100%` of Marketplace science plugins validated in CI. |
-| **`P1`** | **In-Session OAuth Hot-Reload & `<plugin-card>` Browser Fallback** | `07`, `04`, `05` | Medium | Hot-inject newly authorized OAuth tokens into active Remote Agent egress proxies so mid-session `git push` works immediately, plus add `"Copy OAuth Link"` on `<plugin-card>` (`INC-MI-08`). *Exit:* `0` stranded workspace commits after mid-session OAuth. |
+| **`P1`** | **In-Session OAuth Hot-Reload & Cross-Session Workspace Snapshot Handoff** | `07`, `04`, `05` | Medium | Hot-inject newly authorized OAuth tokens into active Remote Agent egress proxies (`INC-MI-08`), add `"Continue in New Chat with Workspace Snapshot"` to bridge isolated cloud VMs with Claude Code's shared-disk ergonomics (`INC-MI-10`), and add `"Copy OAuth Link"` on `<plugin-card>`. *Exit:* `0` stranded commits or manual patch download/re-upload relays. |
 | **`P1`** | **Unified Local Dev Plugin Discovery (`plugin.json` ↔ `.agents/skills/`)** | `07`, `01` | Low | Automatically register `<workspace>/skills/*/SKILL.md` when `<workspace>/plugin.json` is present (`INC-MI-03`). *Exit:* Local `/<skill>` discovery works identically to post-publish `npx skills add`. |
 | **`P1`** | **Shared PEP 723 Dependency-Hash Cache & `--batch` Science Skill Pattern** | `05`, `07` | Medium | Deduplicate `uv` script environments across identical `# /// script` blocks within a plugin and pre-warm `pymatgen-core`/`scipy`/`numpy` on Science VMs (`INC-MI-04`). *Exit:* `3×` disk/build reduction; `>10` structures/sec batch throughput. |
 | **`P2`** | **Sidebar Subagent Tree & `"Pop Out to New Window"` Affordance** | `04`, `01` | Low | Surface active `invoke_subagent` threads under the parent session in the left sidebar with split-pane / pop-out controls (`INC-MI-09`) alongside `ANTIGRAVITY_RUNTIME_MANIFEST` shell metadata (`INC-MI-02`, `INC-MI-07`). |
