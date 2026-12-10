@@ -7,6 +7,8 @@ Expect: "models whose hull distances differ: []". Four older models (BOWSR, MEGN
 Wrenformer) list ~520 ids not in WBM; both pipelines drop them on reindexing, so they are reported
 separately as information, not as failures.
 
+Needs data/raw (gitignored); without it the script prints SKIP and exits 0.
+
 Usage: .venv/bin/python tests/check_csp_official_port.py
 """
 import sys, json, pathlib, importlib.util, types
@@ -15,6 +17,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"src"))
 from csp.discovery_metrics import prepare, pred_hull
 SRC = ROOT/"data/raw/mbd_src/matbench-discovery"
+D = ROOT/"data/raw/discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f"
+_missing = [p for p in (SRC/"matbench_discovery/metrics/discovery.py", D/"MANIFEST.json") if not p.exists()]
+if _missing:  # data/raw is not in the repository; without it there is nothing to compare
+    print("SKIP: needs", ", ".join(str(p.relative_to(ROOT)) for p in _missing),
+          "(not in the repository; see the fetch scripts under src/)")
+    sys.exit(0)
 # load the official functions without importing package (avoid heavy deps): exec source with stubs
 src = (SRC/"matbench_discovery/metrics/discovery.py").read_text()
 mod = types.ModuleType("offdisc")
@@ -27,7 +35,6 @@ class TestSubset: full_test_set="full_test_set"; uniq_protos="unique_prototypes"
 fake_enums.TestSubset=TestSubset
 sys.modules.update({"matbench_discovery":fake_pkg,"matbench_discovery.data":fake_data,"matbench_discovery.enums":fake_enums})
 exec(compile(src, "offdisc", "exec"), mod.__dict__)
-D = ROOT/"data/raw/discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f"
 man = json.loads((D/"MANIFEST.json").read_text())
 wbm = pd.read_csv(D/"wbm_summary.csv.gz").set_index("material_id")
 print("wbm rows", len(wbm), "dup ids", wbm.index.duplicated().sum(), "uniq", wbm.unique_prototype.astype(bool).sum(),

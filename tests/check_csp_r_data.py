@@ -8,7 +8,7 @@ Run on 2026-11-23 before R1-R3 training (all checks passed). Checks, for train a
   - the draws are reproduced byte for byte from the pre-registered draw seeds (same code as
     src/csp/random_removal_control.py step2_splits).
 The preprocessed caches (*_ori.pt) were checked separately in the EquiCSP environment: row order equals the
-CSV for every R arm and split. Needs data/raw (gitignored; see src/csp/fetch_csp_ablation.py).
+CSV for every R arm and split. Needs data/raw (gitignored; see src/csp/fetch_csp_ablation.py); without it the script prints SKIP and exits 0.
 
 Usage (repository root):  .venv/bin/python -I tests/check_csp_r_data.py
 """
@@ -17,6 +17,10 @@ import pandas as pd
 from pathlib import Path
 M = Path("data/raw/csp_ablation"); D = Path("data/raw/equicsp_data")
 S = Path("results/csp_random_control_20261121T223433Z/splits")
+_missing = [p for p in (D / "MANIFEST.json", M / "benchmark/ablation/removed_ids") if not p.exists()]
+if _missing:  # data/raw is not in the repository; without it there is nothing to check
+    print("SKIP: needs", ", ".join(str(p) for p in _missing), "(not in the repository; see src/csp/fetch_csp_ablation.py)")
+    sys.exit(0)
 man = json.load(open(D / "MANIFEST.json"))
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 ids = lambda p: list(pd.read_csv(p)["material_id"])

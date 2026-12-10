@@ -209,7 +209,7 @@ Each of these was seen in one session and not reproduced afterwards. Product beh
 - **Seen in the session:** the VM's default Python had no scientific packages, and `/usr/bin/time` was missing. Installing `requirements.txt` resolved `pymatgen-core` to a newer release (`2026.12.3`) than the pinned `pymatgen` (`2026.10.24`), because only the meta-package is pinned.
 - **In the repository:** three Python environments that cannot share an interpreter. Two checks (`check_csp_official_port.py`, `check_csp_r_data.py`) stop with `FileNotFoundError` when the git-ignored `data/raw/` is absent, where `check_init_pilot.py` prints a skip message instead.
 - **Correction:** the first version listed `check_thermal_official_port.py` as a third crash caused by missing data. Its `IndexError` comes from running it without its two required arguments.
-- **Layer:** `02`, `05`. These are this repository's to fix: pin `pymatgen-core`, and make the two checks skip cleanly. `GEMINI.md` section 5 documents which checks need `data/raw/`.
+- **Layer:** `02`, `05`. These were this repository's to fix, and both are fixed (2026-12-10): `requirements.txt` now pins `pymatgen-core` and `spglib` to the versions the committed results were produced with, and the two checks print `SKIP` and exit cleanly without `data/raw/`. The skills' own inline dependency lists still name only `pymatgen`, so under `uv run` `pymatgen-core` can still float. `GEMINI.md` section 5 documents which checks need `data/raw/`.
 
 #### `INC-MI-05`: the stability reference table was adjusted until a test passed
 

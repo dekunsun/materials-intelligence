@@ -74,7 +74,7 @@ The gate reports one of three actions. The board labels in brackets are an appro
 
 `materials-intelligence` spans three distinct Python dependency tiers:
 
-- **Tier A — Self-Contained PEP 723 Skills (`uv run`)**: Zero manual venv setup required; `uv` (`/opt/pipx/bin/uv`) resolves `pymatgen`, `numpy`, `scipy`, and `pandas` per script in isolated cached environments.
+- **Tier A — Self-Contained PEP 723 Skills (`uv run`)**: Zero manual venv setup required; `uv` resolves `pymatgen`, `numpy`, `scipy`, and `pandas` per script in isolated cached environments.
 - **Tier B — Core Workspace `.venv` (`Python 3.12` + `requirements.txt`)**: Used for re-scoring analyses, portfolio board (`board/app.py`), `evals/run_skills_csp_trial.py` (the superseded `evals/run_skills_ablation.py` too), and the automated test suite:
   - **Standalone Contract & Boundary Tests (run on every commit, no external download needed)**:
     - `.venv/bin/python -I tests/check_csp_decision.py`
@@ -83,7 +83,7 @@ The gate reports one of three actions. The board labels in brackets are an appro
     - `.venv/bin/python -I tests/check_init_pilot.py` (gracefully `SKIP`s optional raw-MP and MLIP-relaxation blocks when absent)
     - `.venv/bin/python -I tests/check_antigravity_skills.py` (validates `plugin.json` and all 4 `v0.4` skills end-to-end)
   - **Raw-Archive Cross-Checks (require `.gitignore`d ~0.9 GB `data/raw/` via `src/*/fetch_*.py`)**:
-    - `tests/check_csp_official_port.py` (requires `data/raw/mbd_src/` and `data/raw/discovery/`)
-    - `tests/check_csp_r_data.py` (requires `data/raw/csp_ablation/` and `data/raw/equicsp_data/`)
+    - `tests/check_csp_official_port.py` (requires `data/raw/mbd_src/` and `data/raw/discovery/`; prints `SKIP` and exits 0 without them)
+    - `tests/check_csp_r_data.py` (requires `data/raw/csp_ablation/` and `data/raw/equicsp_data/`; prints `SKIP` and exits 0 without them)
     - `tests/check_thermal_official_port.py data/raw/kappa/<commit> results/thermal_20261121T174521Z` (requires `data/raw/kappa/`)
 - **Tier C — Legacy GPU Retraining (`src/csp/requirements-equicsp.txt`)**: Isolated `Python 3.8.20` + `torch==1.9.0` + `pymatgen==2023.8.10` environment used solely on GPU pods (`src/csp/pod/`) for EquiCSP retraining; never mix into the `Python 3.12` workspace `.venv`.
