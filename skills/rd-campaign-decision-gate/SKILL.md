@@ -10,7 +10,7 @@ description: >
 metadata:
   publisher: dekunsun
   plugin: materials-intelligence
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # R&D Campaign & Candidate Synthesis Decision Gate
@@ -37,10 +37,12 @@ Combines outputs of `cif-structure-validator`, `phase-stability-hull`, and (opti
 uv run skills/rd-campaign-decision-gate/scripts/evaluate_gate.py \
   --mode candidate_triage \
   --validator-json /tmp/val.json \
-  --hull-json /tmp/hull.json \
+  [--hull-json /tmp/hull.json] \
   [--xrd-json /tmp/xrd.json] \
   --output /tmp/gate_candidate.json
 ```
+
+If the hull skill returned `ERROR` (for example the reference table has no entries for one of the elements) or `--hull-json` is omitted, the decision is `HOLD_FOR_CALIBRATION` with label `HULL_NOT_EVALUATED`. A missing hull value never produces a rejection, and without a hull value the gate never returns `ADVANCE`.
 
 ### 2. CSP Extrapolation Campaign Gate (`--mode csp_extrapolation`)
 
@@ -81,5 +83,5 @@ uv run skills/rd-campaign-decision-gate/scripts/evaluate_gate.py \
 | Decision | Portfolio Board Equivalent | Meaning |
 | :--- | :--- | :--- |
 | **`ADVANCE`** | `Approve` / `Approve (limited scope)` | All physical sanity checks and pre-registered 95% confidence lower bounds clear domain baselines. |
-| **`HOLD_FOR_CALIBRATION`** | `Candidate investment` / `Watch` / `Defer` | Promising signal (`partial` or `metastable`), overlapping CI against domain heuristic, or uncalibrated DFT-to-experiment gap. Pivot budget to targeted calibration or small exploratory batch. |
+| **`HOLD_FOR_CALIBRATION`** | `Candidate investment` / `Watch` / `Defer` | Promising signal (`partial` or `metastable`), thermodynamic stability not evaluated (`HULL_NOT_EVALUATED`), overlapping CI against domain heuristic, or uncalibrated DFT-to-experiment gap. Pivot budget to targeted calibration or small exploratory batch. |
 | **`STOP_LINE`** | `Do not fund` / Candidate Rejection | Steric clash / charge violation (`REJECT_UNPHYSICAL`), `e_above_hull > 0.10 eV/atom` (`REJECT_THERMODYNAMIC_HULL`), wrong XRD polymorph (`POLYMORPH_MISMATCH`), or statistical failure to beat zero-cost baseline. |

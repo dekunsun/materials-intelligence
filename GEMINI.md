@@ -15,7 +15,7 @@ This file defines workspace guardrails, deterministic scientific verification ru
 
 - **Harness Override of `CLAUDE.md` Line 16**: When committing from Google Antigravity, use clean English commit messages with **no model identifiers** and do **not** append `Co-Authored-By: Claude <noreply@anthropic.com>` (which applies only to Claude Code sessions).
 - Never rewrite existing git history.
-- **Immutability of `v0.3` Artifacts**: Never overwrite, delete, or mutate existing directories under `results/` (`battery_*`, `thermal_*`, `csp_*`, `superseded_*`) or modify files whose SHA-256 digests are pinned in committed `results/*/env.json` or `results/*/config.json` (including the seven `v0.3` verification scripts in `tests/check_*.py`). Write all new `v0.4` evaluations to dedicated directories (e.g., `results/antigravity_v04_eval/`).
+- **Immutability of `v0.3` Artifacts**: Never overwrite, delete, or mutate existing directories under `results/` (`battery_*`, `thermal_*`, `csp_*`, `superseded_*`) or modify files whose SHA-256 digests are pinned in committed `results/*/env.json` or `results/*/config.json` (including the seven `v0.3` verification scripts in `tests/check_*.py`). Write all new `v0.4` evaluations to dedicated directories (e.g., `results/skills_csp_trial_<UTC timestamp>/`).
 
 ---
 
@@ -33,7 +33,7 @@ Every analysis, skill execution, and evaluation run must uphold the repository's
 
 ## 3. Solid-State Materials Skills (`plugin.json` + PEP 723 `uv run`)
 
-This repository is packaged as an Antigravity-compatible Science Plugin (`plugin.json`, `version: "0.4.0"`) following the `google-deepmind/science-skills` (`v1.4.0`) specification.
+This repository is packaged as an Antigravity-compatible Science Plugin (`plugin.json`, `version: "0.4.1"`) following the `google-deepmind/science-skills` (`v1.4.0`) specification.
 
 > [!IMPORTANT]
 > **Never estimate Bragg `2theta` angles, interatomic distances, spacegroup numbers, or convex-hull energies (`e_above_hull`) from model memory.** Always invoke the deterministic `uv run` skill scripts below and write structured JSON outputs via `--output <file>`.
@@ -43,7 +43,7 @@ This repository is packaged as an Antigravity-compatible Science Plugin (`plugin
 | **`cif-structure-validator`** | `uv run skills/cif-structure-validator/scripts/validate_structure.py --input <cif/poscar/json> --output <out.json>` | Parses crystal structure (`pymatgen`), determines spacegroup symmetry (`SpacegroupAnalyzer`), checks steric clash (`d_min < max(1.0 Å, 0.70 * sum_covalent_radii)`), cell volume-per-atom bounds (`[3.5, 80.0] Å³/atom`), and oxidation-state / bond-valence charge neutrality (`BVAnalyzer` + `oxi_state_guesses`). Outputs `PASS` or `FAIL` with diagnostic flags. |
 | **`phase-stability-hull`** | `uv run skills/phase-stability-hull/scripts/evaluate_hull.py --composition <formula> --energy-per-atom <eV> --reference <hull.json> --output <out.json>` | Builds chemical-system convex hull (`PhaseDiagram`), computes exact `e_above_hull` (eV/atom) and decomposition products, and assigns R&D synthesis triage tier: `stable (<= 0.025 eV/atom)`, `metastable (0.025 - 0.100 eV/atom)`, or `unstable (> 0.100 eV/atom)`. |
 | **`xrd-pattern-check`** | `uv run skills/xrd-pattern-check/scripts/simulate_xrd.py --input <cif/poscar/json> [--target-peaks <json/csv>] --output <out.json>` | Simulates Cu-Kα (`λ = 1.5406 Å`) powder XRD (`XRDCalculator`), extracts top `(2theta, intensity, d_hkl, hkl)` reflections, and performs peak-tolerance (`±0.15°`) + intensity-weighted cosine similarity verification against target polymorph peaks to prevent polymorph misidentification (e.g., rutile vs. anatase `TiO2`, cubic vs. tetragonal `LLZO`). |
-| **`rd-campaign-decision-gate`** | `uv run skills/rd-campaign-decision-gate/scripts/evaluate_gate.py --domain <csp\|thermal\|battery\|candidate> --input <metrics.json> --output <out.json>` | Applies `materials-intelligence` pre-registered statistical & physical R&D gates (Somers' `D`, normalized R-precision `NRp` extrapolation ratio `r`, DFT-vs-experiment gap audit, grouped-split experiment savings over `family_rule`) and outputs `ADVANCE`, `HOLD_FOR_CALIBRATION`, or `STOP_LINE` with full provenance. |
+| **`rd-campaign-decision-gate`** | `uv run skills/rd-campaign-decision-gate/scripts/evaluate_gate.py --mode <candidate_triage\|csp_extrapolation\|thermal_reality_check\|battery_campaign> --input <run_dir_or_metrics.json> --output <out.json>` | Applies `materials-intelligence` pre-registered statistical & physical R&D gates (Somers' `D`, normalized R-precision `NRp` extrapolation ratio `r`, DFT-vs-experiment gap audit, grouped-split experiment savings over `family_rule`) and outputs `ADVANCE`, `HOLD_FOR_CALIBRATION`, or `STOP_LINE` with full provenance. |
 
 *Note on Workspace Skill Discovery*: Partner plugin bundles place skills at `<repo>/skills/<skill-name>/SKILL.md` alongside `plugin.json` (for `npx skills add`), whereas local workspace auto-discovery scans `.agents/skills/`. Use the exact `uv run skills/...` paths above (or `.agents/skills/` symlinks if enabled locally).
 
@@ -73,7 +73,7 @@ All portfolio recommendations (`data/board/decisions.csv` `D01`–`D11`) and aut
 `materials-intelligence` spans three distinct Python dependency tiers:
 
 - **Tier A — Self-Contained PEP 723 Skills (`uv run`)**: Zero manual venv setup required; `uv` (`/opt/pipx/bin/uv`) resolves `pymatgen`, `numpy`, `scipy`, and `pandas` per script in isolated cached environments.
-- **Tier B — Core Workspace `.venv` (`Python 3.12` + `requirements.txt`)**: Used for re-scoring analyses, portfolio board (`board/app.py`), `evals/run_skills_ablation.py`, and the automated test suite:
+- **Tier B — Core Workspace `.venv` (`Python 3.12` + `requirements.txt`)**: Used for re-scoring analyses, portfolio board (`board/app.py`), `evals/run_skills_csp_trial.py` (the superseded `evals/run_skills_ablation.py` too), and the automated test suite:
   - **Standalone Contract & Boundary Tests (run on every commit, no external download needed)**:
     - `.venv/bin/python -I tests/check_csp_decision.py`
     - `.venv/bin/python -I tests/check_far_decide.py`

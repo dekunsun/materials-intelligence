@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""Reproducible 20-Crystal Solid-State Materials R&D Decision-Quality Benchmark (v0.4).
+"""SUPERSEDED self-consistency check: 20 hand-built crystals (v0.4).
+
+Superseded by evals/run_skills_csp_trial.py. The expected answers below are computed by the
+skills under test (the `gt_*` lines in `build_20_crystal_suite`), so the Arm C score measures agreement
+of the pipeline with itself, and the Arm A / Arm B baselines were written alongside it. Do not
+cite its accuracy figures as evidence that the skills work. Kept so the superseded run can be
+regenerated; it writes to results/superseded_antigravity_v04_eval_circular_labels.
+
+Original description:
+
+Reproducible 20-Crystal Solid-State Materials R&D Decision-Quality Benchmark (v0.4).
 
 Evaluates R&D Go/No-Go Decision Accuracy (ADVANCE vs REJECT_UNPHYSICAL vs
 REJECT_THERMODYNAMIC_HULL vs POLYMORPH_MISMATCH), False-Positive Synthesis Spend
@@ -48,7 +58,7 @@ import scipy
 import spglib
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "results" / "antigravity_v04_eval"
+OUT_DIR = ROOT / "results" / "superseded_antigravity_v04_eval_circular_labels"
 
 
 def _sha256(path: Path) -> str:

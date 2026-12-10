@@ -10,7 +10,7 @@ description: >
 metadata:
   publisher: dekunsun
   plugin: materials-intelligence
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Thermodynamic Convex-Hull Phase Stability
@@ -48,3 +48,5 @@ Alternatively, pass `--total-energy <eV>` (for the exact formula unit in `--comp
 ## Bundled Reference Hull Table
 
 A curated multi-system DFT reference table covering key `materials-intelligence` domains (`Li-La-Zr-O`, `Li-Fe-P-O`, `Li-P-S`, `Ti-O`, `Si-O`, `B-As`, `Al-N`, `Si-C`, `Ba-Ti-O`, `Ca-Ti-O`, `Sr-Ti-O`, `Na-Mg-Cl`) is bundled at [`references/reference_phases_dft.json`](references/reference_phases_dft.json). You may also supply any custom JSON or CSV competing-phase table via `--reference`.
+
+**Coverage limit:** if the table has no entry for one of the candidate's elements, the script returns `verdict: "ERROR"` with `rd_gate_action: "HOLD_FOR_CALIBRATION"` and no hull value. On the 11 compounds of the CSP trial (`results/skills_csp_trial_*`) this happened every time, so for chemical systems outside the list above a competing-phase table has to be supplied.

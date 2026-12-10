@@ -32,6 +32,8 @@ from pymatgen.symmetry.analyzer import SpacegroupAnalyzer
 import spglib
 
 STRICT_ANIONS = frozenset({"O", "S", "Se", "Te", "F", "Cl", "Br", "I"})
+# standard charge of each anion former, used by the uncommon-oxidation-state fallback
+ANION_STATE = {"O": -2, "S": -2, "Se": -2, "Te": -2, "F": -1, "Cl": -1, "Br": -1, "I": -1}
 
 
 def _sha256(path: Path) -> str:
@@ -84,6 +86,13 @@ def _check_geometry(
     min_pair: list[str] = []
     min_ratio = float("inf")
     clashing_pairs = 0
+    clash_list: list[dict[str, Any]] = []  # every pair that breaks the rule, so the report can name it
+
+    def _is_clash(sym_a: str, sym_b: str, d: float, ratio: float) -> bool:
+        # A bond to hydrogen is legitimately shorter than the absolute floor (O-H is about 0.96 A),
+        # so for pairs with H only the covalent-radius ratio applies.
+        floor_applies = "H" not in (sym_a, sym_b)
+        return (floor_applies and d < min_distance_floor) or ratio < clash_scale
 
     # 1. Distinct site minimum-image distances (catches coincident sites at d=0.0 too)
     dmat = np.asarray(struct.distance_matrix, dtype=float)
@@ -99,8 +108,10 @@ def _check_geometry(
                 min_dist = d
                 min_pair = sorted([syms[i], syms[j]])
                 min_ratio = ratio
-            if d < min_distance_floor or ratio < clash_scale:
+            if _is_clash(syms[i], syms[j], d, ratio):
                 clashing_pairs += 1
+                clash_list.append({"pair": sorted([syms[i], syms[j]]), "distance_angstrom": round(d, 4),
+                                   "radius_ratio": round(ratio, 4), "periodic_self_image": False})
 
     # 2. Periodic image neighbor sweep (also catches 1-atom collapsed unit cells)
     r_search = max(4.5, min_distance_floor * 2.5, float(min(struct.lattice.abc)) * 1.05)
@@ -117,11 +128,13 @@ def _check_geometry(
                     min_dist = d
                     min_pair = [syms[i], syms[i]]
                     min_ratio = ratio
-                if d < min_distance_floor or ratio < clash_scale:
+                if _is_clash(syms[i], syms[i], d, ratio):
                     self_image_clashes += 1
+                    clash_list.append({"pair": [syms[i], syms[i]], "distance_angstrom": round(d, 4),
+                                       "radius_ratio": round(ratio, 4), "periodic_self_image": True})
 
     total_clashes = clashing_pairs + (self_image_clashes // 2 if self_image_clashes > 1 else self_image_clashes)
-    if total_clashes > 0 or min_dist < min_distance_floor or min_ratio < clash_scale:
+    if total_clashes > 0:
         flags.append("STERIC_CLASH")
 
     if not np.isfinite(min_dist):
@@ -134,6 +147,8 @@ def _check_geometry(
         "min_pair": min_pair,
         "min_radius_ratio": round(min_ratio, 4),
         "clashing_pairs_count": int(total_clashes),
+        # the pairs that break the rule, worst first (the shortest pair above is not always one of them)
+        "clashing_pairs": sorted(clash_list, key=lambda c: c["radius_ratio"])[:10],
         "clash_threshold_ratio": clash_scale,
         "min_distance_floor_angstrom": min_distance_floor,
         "volume_bounds_ang3_per_atom": [min_vol_per_atom, max_vol_per_atom],
@@ -183,6 +198,35 @@ def _check_charge(struct: Structure) -> tuple[list[str], dict[str, Any]]:
         oxi_guesses = ()
 
     top_guess = {k: float(v) for k, v in oxi_guesses[0].items()} if oxi_guesses else None
+    # Fallback: compounds such as Sr2MgIrO6 (Ir6+) balance only with an oxidation state outside
+    # pymatgen's "common" list. Accept them with a warning instead of flagging a known compound.
+    # The search is restricted so that it cannot balance anything: the most electronegative anion
+    # former keeps its standard charge (O 2-, F 1-, ...), d- and f-block metals may take any known
+    # positive state, and main-group metals keep their common states.
+    uncommon_guess = None
+    if not bv_assigned and top_guess is None:
+        try:
+            anions_present = [el for el in els if el.symbol in ANION_STATE]
+            lead_anion = max(anions_present, key=lambda el: el.X).symbol if anions_present else None
+            override: dict[str, list[int]] = {}
+            for el in els:
+                known = [int(x) for x in el.oxidation_states]
+                if el.symbol == lead_anion:
+                    override[el.symbol] = [ANION_STATE[el.symbol]]
+                elif el.symbol in ANION_STATE:
+                    override[el.symbol] = [ANION_STATE[el.symbol]] + [x for x in known if x > 0]
+                elif el.is_transition_metal or el.is_lanthanoid or el.is_actinoid:
+                    override[el.symbol] = [x for x in known if x > 0]  # variable valence is normal here
+                elif el.is_metal:
+                    override[el.symbol] = [int(x) for x in el.common_oxidation_states if x > 0]  # no Mg+, Na-
+                else:
+                    override[el.symbol] = known
+            if lead_anion is not None and all(override.values()):
+                restricted = int_comp.oxi_state_guesses(oxi_states_override=override, max_sites=40)
+                uncommon_guess = {k: float(v) for k, v in restricted[0].items()} if restricted else None
+        except Exception:
+            uncommon_guess = None
+
     has_strict_anion = bool(el_syms & STRICT_ANIONS)
     all_metallic_or_semimetal = all(el.is_metal or el.is_metalloid for el in els) and not has_strict_anion
 
@@ -195,6 +239,9 @@ def _check_charge(struct: Structure) -> tuple[list[str], dict[str, Any]]:
     elif all_metallic_or_semimetal:
         plausible = True
         method = "intermetallic_or_covalent_zero_valence"
+    elif uncommon_guess is not None:
+        plausible = True
+        method = "oxi_state_guesses_uncommon_states"
     else:
         plausible = False
         method = "failed_bv_and_common_oxi_states"
@@ -205,13 +252,36 @@ def _check_charge(struct: Structure) -> tuple[list[str], dict[str, Any]]:
         "method_used": method,
         "bv_assigned": bv_assigned,
         "bv_valences": bv_valences,
-        "top_oxi_state_guess": top_guess,
+        "top_oxi_state_guess": top_guess if top_guess is not None else uncommon_guess,
+        "uses_uncommon_oxidation_state": method == "oxi_state_guesses_uncommon_states",
     }
+
+
+def _symmetry(struct: Structure, symprec: float) -> dict[str, Any]:
+    try:
+        sga = SpacegroupAnalyzer(struct, symprec=symprec)
+        return {
+            "spacegroup_symbol": str(sga.get_space_group_symbol()),
+            "spacegroup_number": int(sga.get_space_group_number()),
+            "crystal_system": str(sga.get_crystal_system()),
+            "lattice_type": str(sga.get_lattice_type()),
+            "symprec": symprec,
+        }
+    except Exception as exc:
+        return {
+            "spacegroup_symbol": "P1",
+            "spacegroup_number": 1,
+            "crystal_system": "triclinic",
+            "lattice_type": "triclinic",
+            "symprec": symprec,
+            "symmetry_fallback_note": str(exc),
+        }
 
 
 def validate_file(
     input_path: Path,
     symprec: float = 0.01,
+    symprec_loose: float = 0.1,
     clash_scale: float = 0.70,
     min_distance: float = 1.00,
     min_vol_per_atom: float = 3.5,
@@ -239,7 +309,7 @@ def validate_file(
     except Exception as exc:
         return {
             "skill": "cif-structure-validator",
-            "version": "0.4.0",
+            "version": "0.4.1",
             "verdict": "FAIL",
             "rd_gate_action": "REJECT_UNPHYSICAL",
             "diagnostic_flags": ["PARSE_ERROR"],
@@ -261,38 +331,28 @@ def validate_file(
             "bv_assigned": False,
             "bv_valences": None,
             "top_oxi_state_guess": None,
+            "uses_uncommon_oxidation_state": False,
         }
     else:
         charge_flags, charge_info = _check_charge(struct)
 
-    try:
-        sga = SpacegroupAnalyzer(struct, symprec=symprec)
-        sym_info = {
-            "spacegroup_symbol": str(sga.get_space_group_symbol()),
-            "spacegroup_number": int(sga.get_space_group_number()),
-            "crystal_system": str(sga.get_crystal_system()),
-            "lattice_type": str(sga.get_lattice_type()),
-            "symprec": symprec,
-        }
-    except Exception as exc:
-        sym_info = {
-            "spacegroup_symbol": "P1",
-            "spacegroup_number": 1,
-            "crystal_system": "triclinic",
-            "lattice_type": "triclinic",
-            "symprec": symprec,
-            "symmetry_fallback_note": str(exc),
-        }
+    sym_info = _symmetry(struct, symprec)
+    # Unrelaxed or generated structures sit slightly off their ideal positions, and the strict tolerance
+    # then reports most of them as P1. The loose value is what to read for such inputs.
+    loose = _symmetry(struct, symprec_loose)
+    sym_info["loose"] = {k: loose[k] for k in ("spacegroup_symbol", "spacegroup_number", "crystal_system", "symprec")}
 
     flags = geom_flags + charge_flags
+    warnings_list = ["UNCOMMON_OXIDATION_STATE"] if charge_info.get("uses_uncommon_oxidation_state") else []
     verdict = "PASS" if not flags else "FAIL"
     lat = struct.lattice
     return {
         "skill": "cif-structure-validator",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "verdict": verdict,
         "rd_gate_action": "PROCEED_TO_HULL" if verdict == "PASS" else "REJECT_UNPHYSICAL",
         "diagnostic_flags": flags,
+        "warnings": warnings_list,
         "structure_summary": {
             "formula": struct.composition.formula,
             "reduced_formula": struct.composition.reduced_formula,
@@ -323,8 +383,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input", required=True, help="Path to input crystal structure (.cif, POSCAR, or .json).")
     parser.add_argument("--output", required=True, help="Required output JSON file path.")
     parser.add_argument("--symprec", type=float, default=0.01, help="Symmetry finder tolerance in Angstrom (default: 0.01).")
+    parser.add_argument("--symprec-loose", type=float, default=0.1, help="Second, looser symmetry tolerance reported under symmetry.loose; use it for unrelaxed or generated structures (default: 0.1).")
     parser.add_argument("--clash-scale", type=float, default=0.70, help="Fraction of covalent radius sum below which steric clash is flagged (default: 0.70).")
-    parser.add_argument("--min-distance", type=float, default=1.00, help="Hard minimum interatomic distance floor in Angstrom (default: 1.00).")
+    parser.add_argument("--min-distance", type=float, default=1.00, help="Hard minimum interatomic distance floor in Angstrom, not applied to pairs with hydrogen (default: 1.00).")
     parser.add_argument("--min-vol-per-atom", type=float, default=3.5, help="Minimum plausible volume per atom in Angstrom^3/atom (default: 3.5).")
     parser.add_argument("--max-vol-per-atom", type=float, default=80.0, help="Maximum plausible volume per atom in Angstrom^3/atom (default: 80.0).")
     parser.add_argument("--skip-charge", action="store_true", help="Skip oxidation-state / bond-valence charge balance check.")
@@ -335,6 +396,7 @@ def main(argv: list[str] | None = None) -> int:
     result = validate_file(
         input_path=Path(args.input),
         symprec=args.symprec,
+        symprec_loose=args.symprec_loose,
         clash_scale=args.clash_scale,
         min_distance=args.min_distance,
         min_vol_per_atom=args.min_vol_per_atom,

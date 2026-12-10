@@ -1,3 +1,5 @@
+> **Superseded (2026-12-10).** Do not cite the figures below. The expected answers in this benchmark were computed by the skills under test, and both baselines were written alongside it, so the `20/20` measures agreement of the pipeline with itself. `config.json` labels the run "pre-registered", but the config and the results were written 21 seconds apart in the same run. Replaced by a trial on real generated structures with outside labels: [`results/skills_csp_trial_20261210T0111Z`](../skills_csp_trial_20261210T0111Z/report.md). The text below is unchanged.
+
 # 20-Crystal Solid-State R&D Decision-Quality Benchmark (`v0.4` Antigravity Skills Ablation)
 
 > **Methodological Transparency Note:** Checked environment for external LLM credentials (`GEMINI_API_KEY` / `GOOGLE_API_KEY`): `external_llm_api_key_present = False`. In accordance with pre-registered scientific honesty rules, no closed-API LLM outputs are fabricated or simulated. All three benchmark arms execute deterministically from committed code:

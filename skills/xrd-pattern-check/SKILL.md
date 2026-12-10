@@ -10,7 +10,7 @@ description: >
 metadata:
   publisher: dekunsun
   plugin: materials-intelligence
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Powder XRD Forward Simulation & Polymorph Verification
@@ -48,10 +48,12 @@ uv run skills/xrd-pattern-check/scripts/simulate_xrd.py \
 
 You can also pass `--target-structure <reference_polymorph.cif>` to compare two crystal structures directly in diffraction space.
 
+**Unrelaxed or generated structures:** compare them after relaxation. A cell that is 1% too large shifts the peaks by more than the `0.15°` tolerance, so a correct but unrelaxed structure is reported as `POLYMORPH_MISMATCH`. On the unrelaxed candidates of the CSP trial (`results/skills_csp_trial_*`) nearly every structurally correct candidate was rejected. Read a mismatch on an unrelaxed structure as "not comparable yet", not as a wrong polymorph.
+
 ## Polymorph Match Criteria (`--tolerance-deg 0.15`)
 
 When a target diffraction fingerprint is supplied, `simulate_xrd.py` computes:
-1. **`primary_peak_delta_deg`**: Absolute `2theta` error on the `100%`-intensity primary reflection (`<= 0.15°` required).
+1. **`primary_peak_delta_deg`**: Computed on the two Gaussian-broadened profiles (`σ = 0.12°`). The highest point of each profile must have a maximum of at least `50%` height in the other profile at the same position; the value is the larger of the two distances (`<= 0.15°` required). The earlier rule compared the two single strongest list entries and flipped between reflections of near-equal intensity; its value is still reported as `strongest_entry_delta_deg_old_rule`.
 2. **`peak_match_recall`**: Share of major target reflections (`I >= 15%`) matched within `±0.15°` by a simulated reflection (`I >= 5%`; `>= 0.75` required).
 3. **`profile_cosine_similarity`**: Continuous Gaussian-broadened (`σ = 0.12°`) powder pattern cosine similarity across `[5°, 90°]` (`>= 0.75` required).
 

@@ -111,18 +111,51 @@ def _broadened_cosine(
     sigma_deg: float = 0.12,
 ) -> float:
     grid = np.arange(tt_min, tt_max + 0.02, 0.02, dtype=float)
-    sim_prof = np.zeros_like(grid)
-    tgt_prof = np.zeros_like(grid)
-    for p in sim_peaks:
-        if p["relative_intensity"] >= 1.0:
-            sim_prof += p["relative_intensity"] * np.exp(-0.5 * ((grid - p["two_theta_deg"]) / sigma_deg) ** 2)
-    for p in target_peaks:
-        if p["relative_intensity"] >= 1.0:
-            tgt_prof += p["relative_intensity"] * np.exp(-0.5 * ((grid - p["two_theta_deg"]) / sigma_deg) ** 2)
+    sim_prof = _profile(sim_peaks, grid, sigma_deg)
+    tgt_prof = _profile(target_peaks, grid, sigma_deg)
     denom = float(np.linalg.norm(sim_prof) * np.linalg.norm(tgt_prof))
     if denom <= 1e-12:
         return 0.0
     return float(np.dot(sim_prof, tgt_prof) / denom)
+
+
+STRONG_PEAK_FRACTION = 0.5  # a "strong" maximum has at least half the height of the strongest one
+
+
+def _profile(peaks: list[dict[str, Any]], grid: np.ndarray, sigma_deg: float = 0.12) -> np.ndarray:
+    """Powder profile on `grid`: every reflection of at least 1% becomes a Gaussian of width sigma."""
+    prof = np.zeros_like(grid)
+    for p in peaks:
+        if p["relative_intensity"] >= 1.0:
+            prof += p["relative_intensity"] * np.exp(-0.5 * ((grid - p["two_theta_deg"]) / sigma_deg) ** 2)
+    return prof
+
+
+def _strong_maxima(grid: np.ndarray, prof: np.ndarray) -> np.ndarray:
+    """2theta positions of the local maxima that reach STRONG_PEAK_FRACTION of the highest point."""
+    if prof.max() <= 0:
+        return np.array([])
+    left = np.r_[-np.inf, prof[:-1]]
+    right = np.r_[prof[1:], -np.inf]
+    is_max = (prof > left) & (prof >= right) & (prof >= STRONG_PEAK_FRACTION * prof.max())
+    return grid[is_max]
+
+
+def _strongest_peak_delta(sim_peaks, target_peaks, tt_min: float, tt_max: float) -> float:
+    """Distance between the strongest peaks of the two broadened profiles, robust to near-ties.
+
+    Each profile's highest point must have a strong maximum of the other profile nearby; the result is
+    the larger of the two distances. Working on the broadened profile means that reflections a powder
+    pattern cannot resolve (a slightly distorted cell splits one reflection into several list entries)
+    count as one peak, and two peaks of near-equal height cannot swap the answer.
+    """
+    grid = np.arange(tt_min, tt_max + 0.02, 0.02, dtype=float)
+    sim_prof, tgt_prof = _profile(sim_peaks, grid), _profile(target_peaks, grid)
+    sim_max, tgt_max = _strong_maxima(grid, sim_prof), _strong_maxima(grid, tgt_prof)
+    if sim_max.size == 0 or tgt_max.size == 0:
+        return float("inf")
+    sim_top, tgt_top = grid[int(np.argmax(sim_prof))], grid[int(np.argmax(tgt_prof))]
+    return float(max(np.abs(sim_max - tgt_top).min(), np.abs(tgt_max - sim_top).min()))
 
 
 def verify_against_target(
@@ -135,9 +168,12 @@ def verify_against_target(
     if not sim_peaks or not target_peaks:
         return "POLYMORPH_MISMATCH", {"error": "Empty simulated or target peak list."}
 
+    # Old rule, kept in the output for comparison: position difference of the two single strongest
+    # list entries. It flips between near-equal reflections, so it is no longer used for the verdict.
     sim_primary = max(sim_peaks, key=lambda p: p["relative_intensity"])
     tgt_primary = max(target_peaks, key=lambda p: p["relative_intensity"])
-    primary_delta = abs(sim_primary["two_theta_deg"] - tgt_primary["two_theta_deg"])
+    argmax_delta = abs(sim_primary["two_theta_deg"] - tgt_primary["two_theta_deg"])
+    primary_delta = _strongest_peak_delta(sim_peaks, target_peaks, tt_min, tt_max)
 
     major_targets = [p for p in target_peaks if p["relative_intensity"] >= 15.0] or target_peaks
     active_sim = [p for p in sim_peaks if p["relative_intensity"] >= 5.0]
@@ -177,7 +213,12 @@ def verify_against_target(
         "tolerance_deg": tolerance_deg,
         "target_primary_two_theta_deg": round(tgt_primary["two_theta_deg"], 4),
         "simulated_primary_two_theta_deg": round(sim_primary["two_theta_deg"], 4),
-        "primary_peak_delta_deg": round(primary_delta, 4),
+        "primary_peak_delta_deg": round(primary_delta, 4) if np.isfinite(primary_delta) else None,
+        "primary_peak_rule": (
+            f"on the broadened profiles (sigma 0.12 deg): the highest point of each needs a maximum of at least "
+            f"{int(100 * STRONG_PEAK_FRACTION)}% height in the other; larger of the two distances"
+        ),
+        "strongest_entry_delta_deg_old_rule": round(argmax_delta, 4),
         "major_target_peaks_count": len(major_targets),
         "matched_major_peaks_count": matched_count,
         "peak_match_recall": round(recall, 4),
@@ -236,7 +277,7 @@ def main(argv: list[str] | None = None) -> int:
     script_path = Path(__file__).resolve()
     result = {
         "skill": "xrd-pattern-check",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "verdict": verdict,
         "rd_gate_action": gate_action,
         "structure_summary": {

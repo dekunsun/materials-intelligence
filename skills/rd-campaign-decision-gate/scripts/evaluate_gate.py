@@ -53,7 +53,7 @@ def somers_d(stable: np.ndarray, pred: np.ndarray) -> float:
 
 def _eval_candidate_triage(
     validator: dict[str, Any],
-    hull: dict[str, Any],
+    hull: dict[str, Any] | None,
     xrd: dict[str, Any] | None,
     allow_metastable: bool,
 ) -> dict[str, Any]:
@@ -89,8 +89,30 @@ def _eval_candidate_triage(
             },
         }
 
-    tier = hull.get("stability_tier", "unstable")
+    # No hull value is not the same as an unstable candidate. If the hull skill could not evaluate the
+    # composition (for example the reference table lacks an element) or no hull result was supplied,
+    # the candidate is held until competing-phase energies are available. It is never rejected for it.
+    hull = hull or {}
+    tier = hull.get("stability_tier")
     eh = hull.get("thermodynamics", {}).get("e_above_hull_ev_per_atom")
+    if tier not in ("stable", "metastable", "unstable") or eh is None:
+        reason = hull.get("error") or ("no hull result supplied" if not hull else "hull result has no stability tier")
+        return {
+            "decision": "HOLD_FOR_CALIBRATION",
+            "triage_label": "HULL_NOT_EVALUATED",
+            "rationale": (
+                "Candidate passed the structure checks, but thermodynamic stability was not evaluated "
+                f"({reason}). Supply competing-phase energies for this chemical system before deciding."
+            ),
+            "evidence_summary": {
+                "structure_verdict": "PASS",
+                "xrd_verdict": xrd.get("verdict") if xrd else "NOT_PROVIDED",
+                "stability_tier": None,
+                "e_above_hull_ev_per_atom": None,
+                "hull_verdict": hull.get("verdict", "NOT_PROVIDED"),
+            },
+        }
+
     if tier == "unstable":
         return {
             "decision": "STOP_LINE",
@@ -401,7 +423,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--input", default=None, help="Input run directory, JSON, or CSV (for csp/thermal/battery modes, or combined candidate JSON).")
     parser.add_argument("--validator-json", default=None, help="Output JSON from cif-structure-validator (candidate_triage mode).")
-    parser.add_argument("--hull-json", default=None, help="Output JSON from phase-stability-hull (candidate_triage mode).")
+    parser.add_argument("--hull-json", default=None, help="Output JSON from phase-stability-hull (candidate_triage mode). If omitted, or if the hull skill returned ERROR, the decision is HOLD_FOR_CALIBRATION.")
     parser.add_argument("--xrd-json", default=None, help="Optional output JSON from xrd-pattern-check (candidate_triage mode).")
     parser.add_argument("--allow-metastable", action="store_true", help="Allow metastable (0.025-0.10 eV/atom) candidates to ADVANCE when explicitly targeted.")
     parser.add_argument("--policy", default="screen_rf", help="Selection policy to audit in battery_campaign mode (default: screen_rf).")
@@ -422,16 +444,19 @@ def main(argv: list[str] | None = None) -> int:
             input_hashes["input"] = _sha256(p)
             combined = json.loads(p.read_text(encoding="utf-8"))
             v_obj = combined["validator"]
-            h_obj = combined["hull"]
+            h_obj = combined.get("hull")
             x_obj = combined.get("xrd")
         else:
-            if not args.validator_json or not args.hull_json:
-                parser.error("candidate_triage requires --validator-json and --hull-json (or combined --input).")
-            vp, hp = Path(args.validator_json), Path(args.hull_json)
+            if not args.validator_json:
+                parser.error("candidate_triage requires --validator-json (or combined --input).")
+            vp = Path(args.validator_json)
             input_hashes["validator_json"] = _sha256(vp)
-            input_hashes["hull_json"] = _sha256(hp)
             v_obj = json.loads(vp.read_text(encoding="utf-8"))
-            h_obj = json.loads(hp.read_text(encoding="utf-8"))
+            h_obj = None  # without a hull result the decision can be at most HOLD_FOR_CALIBRATION
+            if args.hull_json:
+                hp = Path(args.hull_json)
+                input_hashes["hull_json"] = _sha256(hp)
+                h_obj = json.loads(hp.read_text(encoding="utf-8"))
             x_obj = None
             if args.xrd_json:
                 xp = Path(args.xrd_json)
@@ -461,7 +486,7 @@ def main(argv: list[str] | None = None) -> int:
     script_path = Path(__file__).resolve()
     result = {
         "skill": "rd-campaign-decision-gate",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "mode": args.mode,
         **gate_out,
         "provenance": {
