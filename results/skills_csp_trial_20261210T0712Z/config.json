@@ -1,0 +1,37 @@
+{
+  "what": "Trial of the four v0.4 skills on real CSP output, labelled by the project's own match rule",
+  "status": "held-out check: skills v0.4.1 and the summary tables were fixed (commit 0b57e41) before this run; these structures were not used while the fixes were developed",
+  "arms": [
+    "R1_s42",
+    "R2_s43",
+    "R3_s44"
+  ],
+  "input_run": "results/csp_r_eval_20261124T0335Z",
+  "reference_structures": "data/raw/csp_ablation/T180_refs (public T180 references, not committed)",
+  "label_rule": "src/csp/g0/score.py: StructureMatcher(ltol 0.2, stol 0.3, angle_tol 5, primitive cell, scaled, no supercell) against the reference primitive cell; space group by spglib at symprec 0.1",
+  "skill_settings": "all defaults; xrd-pattern-check with --target-structure <reference> --tolerance-deg 0.15",
+  "skill_version": "0.4.1",
+  "chain": "top-ranked relaxed candidate per target; energy per atom from that run's relax_report.json (ORB-v3)",
+  "runner": "python",
+  "workers": 8,
+  "git_commit": "0b57e41feaef12de86a3f7459d6111db0dd07868",
+  "skills_or_label_rule_modified_since_commit": false,
+  "script_sha256": {
+    "validator": "d072c7fe4a2a61c155d4d7c1b76ab3eda6aa891706a1d21ebd5981217712e9d7",
+    "hull": "4ebf9d83a07ebebdeb271e8bf0850188fc665d13630928cf0e6092f57c00ce55",
+    "xrd": "5baec99ae941d72b4b192024d1a90d3d847f040e3c9ace1fe4fb9edc6829a72f",
+    "gate": "7067ee1f05f72fbbcb18c2061903f9c76d38cef8449df75111857997d041d042",
+    "label_rule": "c7f1d36f7ca86765a2ecbb2104c1cc2cb3d8047e4e65e541de5e84e9f02324f9",
+    "this_script": "3e799984ce5774f8b7b23f9ae1e520d7a68691fa3b8b6a14ecc7d28cdd4341cd"
+  },
+  "hull_reference_sha256": "e186e3d73c7bc4e844262602ff211dc1ea29b08d24184c09250eb95536b5f40e",
+  "packages": {
+    "python": "3.12.4",
+    "pymatgen": "2026.10.24",
+    "spglib": "2.8.0",
+    "pandas": "3.1.1"
+  },
+  "started_utc": "2026-12-10T07:12:40+00:00",
+  "finished_utc": "2026-12-10T07:17:56+00:00",
+  "wall_seconds_skill_calls": 315.7
+}

@@ -76,7 +76,7 @@
 uv run skills/cif-structure-validator/scripts/validate_structure.py --input structure.cif --output result.json
 ```
 
-**检验过什么。** 40 项契约测试；另外用本仓库里 880 个真实的晶体结构预测候选做了试用，标签来自 CSP 模块原有的打分规则。第一次试用在 Skill 里发现六个缺陷，v0.4.1 针对它们做了修改；在同一批结构上，XRD 检查现在在 137 个弛豫后的匹配候选里有 135 个与标签一致（之前是 113 个）。第二次运行是在用来做修复的同一批结构上做的回归检查，不是独立验证。报告：[第一次试用](results/skills_csp_trial_20261210T0111Z/report_zh.md)、[修复之后](results/skills_csp_trial_20261210T0217Z/report_zh.md)。
+**检验过什么。** 40 项契约测试；另外用本仓库里 880 个真实的晶体结构预测候选做了试用，标签来自 CSP 模块原有的打分规则。第一次试用在 Skill 里发现六个缺陷，v0.4.1 针对它们做了修改；在同一批结构上，XRD 检查现在在 137 个弛豫后的匹配候选里有 135 个与标签一致（之前是 113 个）。第二次运行用的是做修复时看着的那批结构。之后在 2,200 个留出结构上（另外五个训练好的模型，同样的 11 个化合物），Skill 事先固定不动，修掉的缺陷没有再出现；XRD 检查在 365 个弛豫后的匹配候选里有 350 个、在 735 个不匹配候选里有 723 个与标签一致。报告：[第一次试用](results/skills_csp_trial_20261210T0111Z/report_zh.md)、[修复之后](results/skills_csp_trial_20261210T0217Z/report_zh.md)、[留出检验](results/skills_csp_trial_20261210T0712Z/report_zh.md)。
 
 **已知局限。** 校验器的 PASS 只说明结构在物理上说得通，不说明结构是对的。XRD 检查只能用在弛豫之后。hull 这个 Skill 自带的表覆盖 12 个化学体系，能量没有写明来源；它不覆盖试用里的 11 个化合物中的任何一个，所以 hull 数值没有被检验，完整的四步链在那次运行里没有批出任何候选。
 
@@ -119,7 +119,7 @@ REFS=data/raw/csp_ablation/T180_refs bash src/csp/g0/run_eval.sh results/<run_id
 
 # Agent Skill：契约测试（最后一项需要 uv），然后是真实 CSP 输出上的试用（需要 data/raw/csp_ablation）
 .venv/bin/python tests/check_antigravity_skills.py
-.venv/bin/python evals/run_skills_csp_trial.py
+.venv/bin/python evals/run_skills_csp_trial.py   # 换一次 CSP 运行：加 --run-dir results/<csp_run>
 ```
 
 每个模块报告末尾有完整的命令，包括画图。
@@ -166,4 +166,4 @@ PRODUCT_PLAN.md 最初的落地方案（2026-11-20），保留作为记录
 - 电池回测的"实验次数"是读出已发表的数，不是实验成本；没有任何一项投入的真实成本数据。
 - 市场层的很多数字来自一个未公开的系列文章，还没有核实，看板里用灰色标出。
 - 三种视角（科学验证、商业策略、S&O）只用来组织问题，不代表任何人的意见。
-- Agent Skill 只在一次 CSP 运行上试过（一个生成模型、一个随机种子、11 个化合物），修复也是在这同一批结构上做的。hull 这个 Skill 的参考能量没有写明来源。
+- Agent Skill 只在同一类生成模型对 11 个化合物的 CSP 输出上试过；留出的结构也是这 11 个化合物，所以对其他化学体系没有任何结论。hull 这个 Skill 的参考能量没有写明来源。

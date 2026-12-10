@@ -76,7 +76,7 @@ The repository also ships four skills that an AI coding agent can call. Each is 
 uv run skills/cif-structure-validator/scripts/validate_structure.py --input structure.cif --output result.json
 ```
 
-**What has been tested.** 40 contract checks, and a trial on 880 real crystal-structure-prediction candidates from this repository, labelled by the scoring rule the CSP module already used. The first trial found six defects in the skills. v0.4.1 addresses them; on the same structures the XRD check now agrees with the label on 135 of 137 relaxed matching candidates (113 before). That second run is a regression check on the structures the fixes were developed on, not an independent validation. Reports: [first trial](results/skills_csp_trial_20261210T0111Z/report.md), [after the fixes](results/skills_csp_trial_20261210T0217Z/report.md).
+**What has been tested.** 40 contract checks, and a trial on 880 real crystal-structure-prediction candidates from this repository, labelled by the scoring rule the CSP module already used. The first trial found six defects in the skills. v0.4.1 addresses them; on the same structures the XRD check now agrees with the label on 135 of 137 relaxed matching candidates (113 before). That second run used the structures the fixes were developed on. On 2,200 held-out structures (five other trained models, the same 11 compounds), with the skills frozen beforehand, the fixed defects did not recur and the XRD check agreed with the label on 350 of 365 relaxed matching candidates and 723 of 735 non-matching ones. Reports: [first trial](results/skills_csp_trial_20261210T0111Z/report.md), [after the fixes](results/skills_csp_trial_20261210T0217Z/report.md), [held out](results/skills_csp_trial_20261210T0712Z/report.md).
 
 **Known limits.** A PASS from the validator means physically plausible, not correct. The XRD check is only usable after relaxation. The hull skill's bundled table covers 12 chemical systems and its energies have no stated source; it covered none of the trial's 11 compounds, so the hull values are untested and the full chain approved no candidate from that run.
 
@@ -119,7 +119,7 @@ REFS=data/raw/csp_ablation/T180_refs bash src/csp/g0/run_eval.sh results/<run_id
 
 # Agent skills: contract checks (the last check needs uv), then the trial on real CSP output (needs data/raw/csp_ablation)
 .venv/bin/python tests/check_antigravity_skills.py
-.venv/bin/python evals/run_skills_csp_trial.py
+.venv/bin/python evals/run_skills_csp_trial.py   # add --run-dir results/<csp_run> for another CSP run
 ```
 
 Each module report ends with its full command list, including plotting.
@@ -166,4 +166,4 @@ The code (`src/`, `board/`, `tests/`) is MIT licensed; see [LICENSE](LICENSE). T
 - The battery backtest's "experiment count" is reading a published number, not an experiment cost; there is no real cost data for any investment.
 - Many market-layer numbers come from an unpublished article series and are not yet verified; the board shows them in grey.
 - The three lenses (scientific validation, commercial strategy, S&O) organise the questions; they do not represent anyone's views.
-- The agent skills were tried on one CSP run (one generative model, one seed, 11 compounds), and the fixes were developed on those same structures. The hull skill's reference energies have no stated source.
+- The agent skills were tried on CSP output for 11 compounds from one family of generative models; the held-out structures share those compounds, so nothing is shown for other chemistries. The hull skill's reference energies have no stated source.

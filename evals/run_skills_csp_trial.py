@@ -26,6 +26,7 @@ src/csp/fetch_csp_ablation.py, not committed).
 
 Usage (repository root):
     .venv/bin/python evals/run_skills_csp_trial.py
+    .venv/bin/python evals/run_skills_csp_trial.py --run-dir results/csp_r_eval_20261124T0335Z   # another CSP run
     .venv/bin/python evals/run_skills_csp_trial.py --runner uv      # call the skills with `uv run`
 """
 from __future__ import annotations
@@ -54,7 +55,7 @@ SKILLS = {
     "xrd": "skills/xrd-pattern-check/scripts/simulate_xrd.py",
     "gate": "skills/rd-campaign-decision-gate/scripts/evaluate_gate.py",
 }
-ARMS = ("ABC2D6", "PEROV")
+ARMS: tuple[str, ...] = ()  # the arms of the run, found in main(): sub-folders that hold raw/ and relaxed/
 STAGES = ("raw", "relaxed")
 
 # The project's own scoring rule: one matcher object and one space-group helper, reused as they are.
@@ -255,9 +256,13 @@ def main() -> None:
     ap.add_argument("--runner", choices=("python", "uv"), default="python",
                     help="python: this interpreter runs the skill scripts; uv: `uv run` resolves their inline deps")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--status", default="exploratory (questions and summary tables chosen after a first look at the "
+                    "data; not pre-registered)", help="one line recorded in config.json: how this run should be read")
     a = ap.parse_args()
 
     run_dir, ref_dir = ROOT / a.run_dir, ROOT / a.ref_dir
+    global ARMS
+    ARMS = tuple(sorted(d.name for d in run_dir.iterdir() if (d / "raw").is_dir() and (d / "relaxed").is_dir()))
     if not ref_dir.is_dir():
         sys.exit(f"missing {a.ref_dir}: fetch the T180 references first (src/csp/fetch_csp_ablation.py)")
     started = datetime.now(timezone.utc)
@@ -292,7 +297,8 @@ def main() -> None:
     from importlib.metadata import version
     config = {
         "what": "Trial of the four v0.4 skills on real CSP output, labelled by the project's own match rule",
-        "status": "exploratory (questions and summary tables chosen after a first look at the data; not pre-registered)",
+        "status": a.status,
+        "arms": list(ARMS),
         "input_run": a.run_dir,
         "reference_structures": a.ref_dir + " (public T180 references, not committed)",
         "label_rule": "src/csp/g0/score.py: StructureMatcher(ltol 0.2, stol 0.3, angle_tol 5, primitive cell, scaled, "

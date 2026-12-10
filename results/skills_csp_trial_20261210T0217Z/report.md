@@ -8,7 +8,7 @@ Run on 2026-12-10 (UTC) on a local CPU. 1,848 skill calls took 180 seconds with 
 
 The [first trial](../skills_csp_trial_20261210T0111Z/report.md) ran the four skills (v0.4.0) on 880 real crystal-structure-prediction candidates and found six defects. This run repeats it, unchanged, on v0.4.1, where those defects were worked on. The input, the labels and the script are the same.
 
-**Read the "after" numbers as a regression check, not as validation.** The fixes were developed while looking at these 880 structures, and the new strongest-peak rule and its 50% threshold were chosen after seeing them. An independent test needs structures that played no part in the fixes.
+**Read the "after" numbers as a regression check, not as validation.** The fixes were developed while looking at these 880 structures, and the new strongest-peak rule and its 50% threshold were chosen after seeing them. An independent test needs structures that played no part in the fixes; that test was run afterwards on 2,200 held-out structures: [`skills_csp_trial_20261210T0712Z`](../skills_csp_trial_20261210T0712Z/report.md).
 
 ## Before and after
 

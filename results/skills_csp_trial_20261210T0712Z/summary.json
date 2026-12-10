@@ -1,0 +1,178 @@
+{
+  "skill_version": "0.4.1",
+  "n_candidates": 1320,
+  "n_matching_reference": 618,
+  "skill_exit_nonzero": {
+    "validator": 0,
+    "xrd": 1
+  },
+  "validator": {
+    "raw": {
+      "n": 660,
+      "fail": 0,
+      "fail_among_matching": 0,
+      "n_matching": 307,
+      "flags": {}
+    },
+    "relaxed": {
+      "n": 660,
+      "fail": 0,
+      "fail_among_matching": 0,
+      "n_matching": 311,
+      "flags": {}
+    }
+  },
+  "charge_flags": {
+    "n": 0,
+    "n_on_reference_composition": 0,
+    "same_target_candidates_passing": {},
+    "same_target_candidates_total": {}
+  },
+  "clash_flags": {
+    "n": 0,
+    "n_where_reported_pair_is_not_a_clash": 0,
+    "n_with_a_listed_pair_that_breaks_the_rule": 0
+  },
+  "warnings": {},
+  "skill_spacegroup_default_symprec": {
+    "raw": {
+      "n_reported_P1": 558,
+      "n": 660,
+      "n_matching_with_reference_spacegroup": 0,
+      "n_matching": 307,
+      "n_matching_with_reference_spacegroup_at_loose_tolerance": 182
+    },
+    "relaxed": {
+      "n_reported_P1": 138,
+      "n": 660,
+      "n_matching_with_reference_spacegroup": 242,
+      "n_matching": 311,
+      "n_matching_with_reference_spacegroup_at_loose_tolerance": 291
+    }
+  },
+  "xrd": {
+    "raw": {
+      "matching_called_MATCH": 28,
+      "n_matching": 307,
+      "not_matching_called_MATCH": 28,
+      "n_not_matching": 353,
+      "matching_rejected_on_primary_peak_only": 8,
+      "matching_rejected_by_target": {
+        "mp-10321": 33,
+        "mp-1215245": 2,
+        "mp-12449": 20,
+        "mp-16307": 49,
+        "mp-19093": 40,
+        "mp-19274": 51,
+        "mp-6231": 55,
+        "mp-6389": 3,
+        "mp-6603": 26
+      },
+      "volume_ratio_of_matching_median_min_max": [
+        1.0162,
+        0.9341,
+        1.1511
+      ],
+      "targets_with_a_hit": {
+        "R1_s42": {
+          "project_rule": 8,
+          "xrd_skill": 4,
+          "disagree": [
+            "mp-10321",
+            "mp-12449",
+            "mp-19093",
+            "mp-19274",
+            "mp-557387",
+            "mp-6389"
+          ]
+        },
+        "R2_s43": {
+          "project_rule": 8,
+          "xrd_skill": 7,
+          "disagree": [
+            "mp-1215245",
+            "mp-19274",
+            "mp-557387"
+          ]
+        },
+        "R3_s44": {
+          "project_rule": 8,
+          "xrd_skill": 6,
+          "disagree": [
+            "mp-12449",
+            "mp-19274",
+            "mp-557387",
+            "mp-6389"
+          ]
+        }
+      }
+    },
+    "relaxed": {
+      "matching_called_MATCH": 303,
+      "n_matching": 311,
+      "not_matching_called_MATCH": 3,
+      "n_not_matching": 349,
+      "matching_rejected_on_primary_peak_only": 0,
+      "matching_rejected_by_target": {
+        "mp-10321": 1,
+        "mp-1215245": 3,
+        "mp-16307": 4
+      },
+      "volume_ratio_of_matching_median_min_max": [
+        0.999,
+        0.9752,
+        1.0026
+      ],
+      "targets_with_a_hit": {
+        "R1_s42": {
+          "project_rule": 8,
+          "xrd_skill": 9,
+          "disagree": [
+            "mp-557387"
+          ]
+        },
+        "R2_s43": {
+          "project_rule": 8,
+          "xrd_skill": 8,
+          "disagree": [
+            "mp-1215245",
+            "mp-557387"
+          ]
+        },
+        "R3_s44": {
+          "project_rule": 8,
+          "xrd_skill": 8,
+          "disagree": []
+        }
+      }
+    }
+  },
+  "chain": {
+    "n_targets": 33,
+    "top_candidate_matches_reference": 24,
+    "hull_verdicts": {
+      "ERROR": 33
+    },
+    "hull_actions": {
+      "HOLD_FOR_CALIBRATION": 33
+    },
+    "gate_decisions": {
+      "HOLD_FOR_CALIBRATION": 22,
+      "STOP_LINE": 11
+    },
+    "gate_labels": {
+      "HULL_NOT_EVALUATED": 22,
+      "POLYMORPH_MISMATCH": 11
+    },
+    "gate_decision_by_match": {
+      "does_not_match": {
+        "STOP_LINE": 9
+      },
+      "matches_reference": {
+        "HOLD_FOR_CALIBRATION": 22,
+        "STOP_LINE": 2
+      }
+    },
+    "stop_line_on_matching_valid_candidate": 2
+  }
+}
