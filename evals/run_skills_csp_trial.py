@@ -321,7 +321,8 @@ def main() -> None:
     }
     (out / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, ensure_ascii=False))
-    print(f"wrote {out.relative_to(ROOT)} in {seconds} s")
+    shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out  # --out may point outside the repository
+    print(f"wrote {shown} in {seconds} s")
 
 
 if __name__ == "__main__":

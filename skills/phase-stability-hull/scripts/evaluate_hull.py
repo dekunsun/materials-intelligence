@@ -90,7 +90,7 @@ def evaluate_candidate_hull(
     if missing_elements:
         return {
             "skill": "phase-stability-hull",
-            "version": "0.4.1",
+            "version": "0.4.2",
             "verdict": "ERROR",
             "rd_gate_action": "HOLD_FOR_CALIBRATION",
             "error": f"Reference hull missing competing/elemental entries for elements: {missing_elements}",
@@ -134,7 +134,7 @@ def evaluate_candidate_hull(
 
     return {
         "skill": "phase-stability-hull",
-        "version": "0.4.1",
+        "version": "0.4.2",
         "verdict": tier.upper(),
         "stability_tier": tier,
         "rd_gate_action": gate_action,

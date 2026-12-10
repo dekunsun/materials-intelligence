@@ -277,7 +277,7 @@ def main(argv: list[str] | None = None) -> int:
     script_path = Path(__file__).resolve()
     result = {
         "skill": "xrd-pattern-check",
-        "version": "0.4.1",
+        "version": "0.4.2",
         "verdict": verdict,
         "rd_gate_action": gate_action,
         "structure_summary": {

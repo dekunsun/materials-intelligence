@@ -9,7 +9,7 @@ description: >
 metadata:
   publisher: dekunsun
   plugin: materials-intelligence
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # CIF & Crystal Structure Sanity Validator
@@ -51,7 +51,7 @@ uv run skills/cif-structure-validator/scripts/validate_structure.py \
 ```json
 {
   "skill": "cif-structure-validator",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "verdict": "PASS",
   "rd_gate_action": "PROCEED_TO_HULL",
   "diagnostic_flags": [],

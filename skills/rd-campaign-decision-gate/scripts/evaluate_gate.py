@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Deterministic R&D campaign and crystal candidate decision gate.
 
-Wraps materials-intelligence's pre-registered statistical & physical decision
-rules across four R&D modes:
+Turns materials-intelligence results into ADVANCE / HOLD_FOR_CALIBRATION / STOP_LINE in
+four modes. Only the CSP outcomes read from a module's decision.json come from
+pre-registered rules. The thermal and battery rules, the single-candidate thresholds,
+the recomputation from a raw candidate table, and the mapping of outcomes onto the
+three decisions were written for this skill (see SKILL.md, "Where the Rules Come From").
+Modes:
   1. candidate_triage      (integrates structure validator + convex hull + XRD)
   2. csp_extrapolation     (Somers' D / retention ratio r cluster-bootstrap gate)
   3. thermal_reality_check (leaderboard saturation + DFT-vs-experiment bias gate)
@@ -162,6 +166,7 @@ def _eval_csp_extrapolation(in_path: Path) -> dict[str, Any]:
     dec_file = in_path / "decision.json" if in_path.is_dir() else in_path
     if dec_file.suffix.lower() == ".json":
         d = json.loads(dec_file.read_text(encoding="utf-8"))
+        from_module = True  # the outcome below is the one the CSP module's pre-registered rules recorded
         # Stage 2 or Initial-Structure Pilot or Stage 1 decision.json
         if "main_with_template" in d:
             m = d["main_with_template"]
@@ -218,6 +223,7 @@ def _eval_csp_extrapolation(in_path: Path) -> dict[str, Any]:
             raise ValueError(f"Unrecognized CSP decision JSON schema in {dec_file}")
     else:
         # Raw CSV evaluation table: columns e_hull, pred_e_hull, cell, framework
+        from_module = False  # recomputed here with the stage 2 thresholds; not the module's outcome
         df = pd.read_csv(dec_file)
         stable = (df["e_hull"].to_numpy(dtype=float) <= 0.0)
         pred = df["pred_e_hull"].to_numpy(dtype=float)
@@ -261,7 +267,7 @@ def _eval_csp_extrapolation(in_path: Path) -> dict[str, Any]:
         summary = {
             "source_type": "raw_candidate_csv",
             "evaluated_cell": target_cell,
-            "pre_registered_outcome": out_code,
+            "recomputed_outcome": out_code,
             "n_entries": int(len(idx_e)),
             "n_stable": n_st,
             "frameworks_with_stable": fw_st,
@@ -271,15 +277,27 @@ def _eval_csp_extrapolation(in_path: Path) -> dict[str, Any]:
             "somers_D_ci95": [round(d_lo, 4), round(d_hi, 4)],
         }
 
+    summary["outcome_source"] = (
+        "CSP module decision.json (pre-registered rules)" if from_module
+        else "recomputed by this skill from the candidate table: stage 2 thresholds, one model, no source-sensitivity "
+             "step; not a pre-registered outcome"
+    )
+    source = ("The CSP module's pre-registered outcome" if from_module
+              else "The outcome recomputed from the candidate table (not a pre-registered outcome)")
+    meaning = {
+        "holds": "the lower 95% bounds clear the hold thresholds",
+        "partial": "the hold thresholds are not cleared and the failure bounds are not crossed",
+        "too_small": "too few stable entries or frameworks to decide",
+        "fails": "an upper 95% bound falls below the failure bound",
+    }.get(out_code, "an outcome this skill does not recognise")
+    rationale = f"{source} is '{out_code}': {meaning}."
+    # The mapping of outcomes onto decisions was written for this skill.
     if out_code == "holds":
         decision = "ADVANCE"
-        rationale = "Pre-registered extrapolation gate holds (95% CI lower bounds clear r >= 0.80 and D > 0.20)."
     elif out_code in ("partial", "too_small"):
         decision = "HOLD_FOR_CALIBRATION"
-        rationale = f"Pre-registered extrapolation gate is '{out_code}': signal beats template baseline, but 95% CI lower bound does not clear 0.80."
     else:
         decision = "STOP_LINE"
-        rationale = "Extrapolation separation collapsed below pre-registered failure bound (r_hi < 0.50 or D_hi < 0.20)."
 
     return {
         "decision": decision,
@@ -322,14 +340,19 @@ def _eval_thermal_reality_check(in_path: Path, target: str) -> dict[str, Any]:
         decision = "HOLD_FOR_CALIBRATION"
         label = "DFT_UNDERPREDICTION_AND_BUYER_WATCH"
         rationale = (
-            f"Hold/Watch (D06/D07): DFT reference underpredicts experimental kappa by ~10-27% on "
-            f"{n_under_10pct}/{n_total} measured high-conductivity crystals (range {dft_vs_exp.min():.1%} to "
-            f"{dft_vs_exp.max():+.1%}), and primary buyer evidence points to device cooling architecture."
+            f"Hold/Watch (D06/D07): the DFT reference underpredicts measured kappa by 9.5% or more on "
+            f"{n_under_10pct}/{n_total} measured high-conductivity crystals (DFT vs experiment ranges from "
+            f"{dft_vs_exp.min():.1%} to {dft_vs_exp.max():+.1%}), and primary buyer evidence points to device "
+            "cooling architecture. Rule written for this skill: hold when at least half the crystals are "
+            "underpredicted by 9.5% or more."
         )
     else:
         decision = "ADVANCE"
         label = "CALIBRATED_THERMAL_CANDIDATE"
-        rationale = "Thermal reference and experimental benchmarks align within 10%."
+        rationale = (
+            f"Fewer than half of the measured crystals ({n_under_10pct}/{n_total}) are underpredicted by the DFT "
+            "reference by 9.5% or more (rule written for this skill)."
+        )
 
     return {
         "decision": decision,
@@ -486,7 +509,7 @@ def main(argv: list[str] | None = None) -> int:
     script_path = Path(__file__).resolve()
     result = {
         "skill": "rd-campaign-decision-gate",
-        "version": "0.4.1",
+        "version": "0.4.2",
         "mode": args.mode,
         **gate_out,
         "provenance": {

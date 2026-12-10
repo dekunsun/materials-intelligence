@@ -33,7 +33,7 @@ Every analysis, skill execution, and evaluation run must uphold the repository's
 
 ## 3. Solid-State Materials Skills (`plugin.json` + PEP 723 `uv run`)
 
-This repository is packaged as an Antigravity-compatible Science Plugin (`plugin.json`, `version: "0.4.1"`) following the `google-deepmind/science-skills` (`v1.4.0`) specification.
+This repository is packaged as an Antigravity-compatible Science Plugin (`plugin.json`, `version: "0.4.2"`) following the `google-deepmind/science-skills` (`v1.4.0`) specification.
 
 > [!IMPORTANT]
 > **Never estimate Bragg `2theta` angles, interatomic distances, spacegroup numbers, or convex-hull energies (`e_above_hull`) from model memory.** Always invoke the deterministic `uv run` skill scripts below and write structured JSON outputs via `--output <file>`.

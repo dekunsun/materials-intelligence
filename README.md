@@ -4,7 +4,7 @@
 
 **English** · [中文](README_zh.md)
 
-> Status: v0.4.1, 10 December 2026. The analysis (market, technical and decision layers) is unchanged since v0.3 (30 November 2026); v0.4 adds four agent skills and a trial of them on real data. An outside-in analysis using public information only; it does not represent the plans of Google DeepMind or any company. Every recommendation is an inference and is marked as such; unverified numbers are marked unverified.
+> Status: v0.4.2, 10 December 2026. The analysis (market, technical and decision layers) is unchanged since v0.3 (30 November 2026); v0.4 adds four agent skills and a trial of them on real data. An outside-in analysis using public information only; it does not represent the plans of Google DeepMind or any company. Every recommendation is an inference and is marked as such; unverified numbers are marked unverified.
 
 ## What this project does
 

@@ -51,6 +51,10 @@ The six defects found in the [first trial](../skills_csp_trial_20261210T0111Z/re
 
 One XRD call out of 2,772 in this folder's run ended with a segmentation fault and produced no verdict (`R2_s43`, `mp-556434`, a non-matching relaxed candidate). Run again on its own it finished and returned `POLYMORPH_MISMATCH`. It is counted as "not called MATCH" in the table. The cause was not found.
 
+## Later change to the skills (v0.4.2)
+
+After this run, the decision gate's wording was corrected: its description no longer calls all of its rules pre-registered, a CSP outcome recomputed from a raw candidate table is reported as `recomputed_outcome` instead of `pre_registered_outcome`, and the thermal text states the 9.5% threshold the code applies. Decisions were not changed. This changed the script hashes recorded in `config.json`, because every skill's version string moved to 0.4.2. Both held-out runs were repeated with v0.4.2 (not kept): every validator and XRD verdict, every chain decision and every count in `summary.json` was identical, except that the XRD call that crashed in this run completed and returned `POLYMORPH_MISMATCH`.
+
 ## Files
 
 Both folders hold `per_candidate.csv`, `chain_top_candidate.csv`, `summary.json` and `config.json`. Reproduce from the repository root (needs the public T180 reference structures under `data/raw/csp_ablation/T180_refs`):

@@ -69,8 +69,8 @@ def main() -> int:
     req_keys = {"author", "description", "license", "name", "repository", "version"}
     check(req_keys <= set(plugin.keys()), "plugin.json contains science-skills v1.4.0 required keys")
     check(
-        plugin.get("name") == "materials-intelligence" and plugin.get("version") == "0.4.1" and plugin.get("license") == "MIT",
-        "plugin.json name=materials-intelligence, version=0.4.1, license=MIT",
+        plugin.get("name") == "materials-intelligence" and plugin.get("version") == "0.4.2" and plugin.get("license") == "MIT",
+        "plugin.json name=materials-intelligence, version=0.4.2, license=MIT",
     )
 
     for skill_name, script_file in SKILLS.items():

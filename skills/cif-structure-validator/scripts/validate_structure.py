@@ -309,7 +309,7 @@ def validate_file(
     except Exception as exc:
         return {
             "skill": "cif-structure-validator",
-            "version": "0.4.1",
+            "version": "0.4.2",
             "verdict": "FAIL",
             "rd_gate_action": "REJECT_UNPHYSICAL",
             "diagnostic_flags": ["PARSE_ERROR"],
@@ -348,7 +348,7 @@ def validate_file(
     lat = struct.lattice
     return {
         "skill": "cif-structure-validator",
-        "version": "0.4.1",
+        "version": "0.4.2",
         "verdict": verdict,
         "rd_gate_action": "PROCEED_TO_HULL" if verdict == "PASS" else "REJECT_UNPHYSICAL",
         "diagnostic_flags": flags,

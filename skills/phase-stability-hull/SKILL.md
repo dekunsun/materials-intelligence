@@ -10,7 +10,7 @@ description: >
 metadata:
   publisher: dekunsun
   plugin: materials-intelligence
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # Thermodynamic Convex-Hull Phase Stability

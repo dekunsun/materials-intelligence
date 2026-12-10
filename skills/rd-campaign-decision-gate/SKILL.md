@@ -9,7 +9,7 @@ description: >
 metadata:
   publisher: dekunsun
   plugin: materials-intelligence
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # R&D Campaign & Candidate Synthesis Decision Gate
@@ -84,9 +84,9 @@ Only the CSP thresholds are pre-registered. The rest was written for this skill 
 | Mode | Rule applied | Source |
 | :--- | :--- | :--- |
 | `csp_extrapolation`, run folder | Reads the recorded outcome (`holds`, `partial`, `too_small`, `fails`) from the run's `decision.json`. | Pre-registered in the CSP module's decision scripts: `src/csp/far_decide.py` (stage 1), `far_stage2_decide.py` (stage 2: `r` bounds `0.8` / `0.5`, `D` bound `0.2`), `init_pilot_decide.py` and `r_decision.py` (random-removal control). |
-| `csp_extrapolation`, candidate table | Recomputes `r` and `D` with the stage 2 thresholds, for one model and without the module's source-sensitivity step. | A simplified re-implementation. The output field is named `pre_registered_outcome`, but this result is not the module's pre-registered outcome. |
+| `csp_extrapolation`, candidate table | Recomputes `r` and `D` with the stage 2 thresholds, for one model and without the module's source-sensitivity step. | A simplified re-implementation, not the module's pre-registered outcome. The output reports it as `recomputed_outcome` (v0.4.2 on; `pre_registered_outcome` before) and says so in `outcome_source`. |
 | Mapping of CSP outcomes | `holds` → `ADVANCE`; `partial`, `too_small` → `HOLD_FOR_CALIBRATION`; `fails` → `STOP_LINE`. Random-removal control: `template_specific`, `inconclusive` → `HOLD_FOR_CALIBRATION`; `stop_G0_failed` → `STOP_LINE`; any other outcome → `ADVANCE`. | Written for this skill. |
-| `thermal_reality_check` | `STOP_LINE` if the question is leaderboard model scaling and at least 10 models score recall@10 = 1. Otherwise `HOLD_FOR_CALIBRATION` if at least half of the reference crystals are underpredicted by DFT by `9.5%` or more (the output text says "10%"). Otherwise `ADVANCE`. | Written for this skill. The thermal module pre-registered no decision rule. |
+| `thermal_reality_check` | `STOP_LINE` if the question is leaderboard model scaling and at least 10 models score recall@10 = 1. Otherwise `HOLD_FOR_CALIBRATION` if at least half of the reference crystals are underpredicted by DFT by `9.5%` or more. Otherwise `ADVANCE`. | Written for this skill. The thermal module pre-registered no decision rule. |
 | `battery_campaign` | `STOP_LINE` if the policy's mean experiments-to-5-hits is no better than `family_rule`'s, or its upper bound reaches random's lower bound. `ADVANCE` if its 95% interval lies entirely below `family_rule`'s and at most 10% of its runs are censored. Otherwise `HOLD_FOR_CALIBRATION`. | Written for this skill. The battery module fixed only the conductivity threshold (`1e-3 S/cm`) before running. |
 | `candidate_triage` | Validator `PASS`, no XRD mismatch, hull tier at `0.025` / `0.100 eV/atom`. | Written for the skills. |
 

@@ -51,6 +51,10 @@ English: [report.md](report.md)
 
 本目录这次运行的 2,772 次调用里，有一次 XRD 调用以段错误结束，没有给出判定（`R2_s43`，`mp-556434`，一个弛豫后的不匹配候选）。单独重跑时它正常结束，返回 `POLYMORPH_MISMATCH`。表里把它算作"没有被判 MATCH"。原因没有查到。
 
+## 之后对 Skill 的改动（v0.4.2）
+
+这次运行之后，决策门的措辞做了更正：说明里不再把所有规则都称为预注册的；从原始候选表重算出的 CSP 结果改为 `recomputed_outcome` 字段，不再叫 `pre_registered_outcome`；散热的说明文字写明了代码实际用的 9.5% 门槛。判定逻辑没有改。由于所有 Skill 的版本号都改成了 0.4.2，`config.json` 里记录的脚本哈希已和当前代码不同。两批留出结构都用 v0.4.2 重跑了一遍（结果没有保留）：每一个校验器和 XRD 判定、四步链的每一个决策、`summary.json` 里的每一个计数都完全相同；唯一的差别是这次运行里崩溃的那次 XRD 调用正常完成了，返回 `POLYMORPH_MISMATCH`。
+
 ## 文件
 
 两个目录里都有 `per_candidate.csv`、`chain_top_candidate.csv`、`summary.json` 和 `config.json`。在仓库根目录复现（需要公开的 T180 参考结构，放在 `data/raw/csp_ablation/T180_refs`）：
