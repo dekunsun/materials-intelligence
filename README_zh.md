@@ -4,7 +4,7 @@
 
 [English](README.md) · **中文**
 
-> 状态：v0.3，2026-11-30。由外向内的分析，只用公开资料，不代表 Google DeepMind 或任何公司的实际计划。所有建议都是推断，并在文中标出；没有核实的数字标为未核实。
+> 状态：v0.4.1，2026-12-10。分析部分（市场层、技术层、决策层）自 v0.3（2026-11-30）以来没有变化；v0.4 新增四个 agent Skill，以及用真实数据对它们做的试用。由外向内的分析，只用公开资料，不代表 Google DeepMind 或任何公司的实际计划。所有建议都是推断，并在文中标出；没有核实的数字标为未核实。
 
 ## 这个项目做什么
 
@@ -61,6 +61,27 @@
 .venv/bin/streamlit run board/app.py
 ```
 
+## Agent Skill（v0.4）
+
+仓库里还带了四个可以被 AI 编程 agent 调用的 Skill。每个 Skill 是一份 `SKILL.md` 加一个脚本，脚本自己声明依赖，结果写成 JSON。目录结构（[`plugin.json`](plugin.json)、[`skills/`](skills/)）沿用 [`google-deepmind/science-skills`](https://github.com/google-deepmind/science-skills)。
+
+| Skill | 做什么 |
+|---|---|
+| [`cif-structure-validator`](skills/cif-structure-validator/SKILL.md) | 检查晶体结构里有没有原子靠得太近、晶胞体积是否离谱、电荷是否平衡 |
+| [`phase-stability-hull`](skills/phase-stability-hull/SKILL.md) | 对照一张竞争相能量表，计算高出凸包的能量 |
+| [`xrd-pattern-check`](skills/xrd-pattern-check/SKILL.md) | 模拟粉末 XRD 谱，与参考结构或峰表比对 |
+| [`rd-campaign-decision-gate`](skills/rd-campaign-decision-gate/SKILL.md) | 把上面三个结果（或某次已提交的模块运行）汇总成推进、暂缓或停止 |
+
+```bash
+uv run skills/cif-structure-validator/scripts/validate_structure.py --input structure.cif --output result.json
+```
+
+**检验过什么。** 40 项契约测试；另外用本仓库里 880 个真实的晶体结构预测候选做了试用，标签来自 CSP 模块原有的打分规则。第一次试用在 Skill 里发现六个缺陷，v0.4.1 针对它们做了修改；在同一批结构上，XRD 检查现在在 137 个弛豫后的匹配候选里有 135 个与标签一致（之前是 113 个）。第二次运行是在用来做修复的同一批结构上做的回归检查，不是独立验证。报告：[第一次试用](results/skills_csp_trial_20261210T0111Z/report_zh.md)、[修复之后](results/skills_csp_trial_20261210T0217Z/report_zh.md)。
+
+**已知局限。** 校验器的 PASS 只说明结构在物理上说得通，不说明结构是对的。XRD 检查只能用在弛豫之后。hull 这个 Skill 自带的表覆盖 12 个化学体系，能量没有写明来源；它不覆盖试用里的 11 个化合物中的任何一个，所以 hull 数值没有被检验，完整的四步链在那次运行里没有批出任何候选。
+
+这些 Skill 是在一次 Google Antigravity 会话里写的。[`docs/ANTIGRAVITY_FIELD_REPORT.md`](docs/ANTIGRAVITY_FIELD_REPORT.md)（英文）记录了从 Claude Code 迁移的过程和途中遇到的摩擦。
+
 ## 复现
 
 需要 Python 3.12。原始数据不在仓库里，由脚本按固定的版本和 md5 下载（约 0.9 GB）。
@@ -95,6 +116,10 @@ REFS=data/raw/csp_ablation/T180_refs bash src/csp/g0/run_eval.sh results/<run_id
 # 对照官方实现
 .venv/bin/python tests/check_thermal_official_port.py data/raw/kappa/<commit> results/<thermal_run_id>
 .venv/bin/python tests/check_csp_official_port.py
+
+# Agent Skill：契约测试（最后一项需要 uv），然后是真实 CSP 输出上的试用（需要 data/raw/csp_ablation）
+.venv/bin/python tests/check_antigravity_skills.py
+.venv/bin/python evals/run_skills_csp_trial.py
 ```
 
 每个模块报告末尾有完整的命令，包括画图。
@@ -109,7 +134,11 @@ data/thermal/   散热的实测值和文献来源
 modules/        三个模块的报告和两个商业证据关卡（中文在上、英文在下）
 src/            每个模块的下载、运行、分析和画图脚本
 results/        每次运行的配置、来历记录、原始输出和图
-tests/          逐材料、逐结构对照官方计分逻辑的检查
+tests/          逐材料、逐结构对照官方计分逻辑的检查；Skill 的契约测试
+skills/         四个 agent Skill（各有一份 SKILL.md 和一个脚本）；根目录的 plugin.json 描述它们
+evals/          Skill 在真实 CSP 输出上的试用
+docs/           从 Claude Code 迁移到 Antigravity 的现场报告
+GEMINI.md       Antigravity 的工作区规则（Claude Code 的规则在 CLAUDE.md）
 memo/           决策备忘录（从 Claude Docs 导出的 Markdown 快照）和索引
 PRODUCT_PLAN.md 最初的落地方案（2026-11-20），保留作为记录
 ```
@@ -137,3 +166,4 @@ PRODUCT_PLAN.md 最初的落地方案（2026-11-20），保留作为记录
 - 电池回测的"实验次数"是读出已发表的数，不是实验成本；没有任何一项投入的真实成本数据。
 - 市场层的很多数字来自一个未公开的系列文章，还没有核实，看板里用灰色标出。
 - 三种视角（科学验证、商业策略、S&O）只用来组织问题，不代表任何人的意见。
+- Agent Skill 只在一次 CSP 运行上试过（一个生成模型、一个随机种子、11 个化合物），修复也是在这同一批结构上做的。hull 这个 Skill 的参考能量没有写明来源。

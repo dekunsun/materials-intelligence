@@ -4,7 +4,7 @@
 
 **English** · [中文](README_zh.md)
 
-> Status: v0.3, 30 November 2026. An outside-in analysis using public information only; it does not represent the plans of Google DeepMind or any company. Every recommendation is an inference and is marked as such; unverified numbers are marked unverified.
+> Status: v0.4.1, 10 December 2026. The analysis (market, technical and decision layers) is unchanged since v0.3 (30 November 2026); v0.4 adds four agent skills and a trial of them on real data. An outside-in analysis using public information only; it does not represent the plans of Google DeepMind or any company. Every recommendation is an inference and is marked as such; unverified numbers are marked unverified.
 
 ## What this project does
 
@@ -61,6 +61,27 @@ The overview page (English). Regenerate the image with `board/screenshot.py` whi
 .venv/bin/streamlit run board/app.py
 ```
 
+## Agent skills (v0.4)
+
+The repository also ships four skills that an AI coding agent can call. Each is one `SKILL.md` plus one script that declares its own dependencies and writes a JSON result. The layout ([`plugin.json`](plugin.json), [`skills/`](skills/)) follows [`google-deepmind/science-skills`](https://github.com/google-deepmind/science-skills).
+
+| Skill | What it does |
+|---|---|
+| [`cif-structure-validator`](skills/cif-structure-validator/SKILL.md) | Checks a crystal structure for atoms that sit too close, an implausible cell volume and charge balance |
+| [`phase-stability-hull`](skills/phase-stability-hull/SKILL.md) | Computes energy above the convex hull against a table of competing phases |
+| [`xrd-pattern-check`](skills/xrd-pattern-check/SKILL.md) | Simulates a powder XRD pattern and compares it with a reference structure or peak list |
+| [`rd-campaign-decision-gate`](skills/rd-campaign-decision-gate/SKILL.md) | Turns those three results, or a committed module run, into advance, hold or stop |
+
+```bash
+uv run skills/cif-structure-validator/scripts/validate_structure.py --input structure.cif --output result.json
+```
+
+**What has been tested.** 40 contract checks, and a trial on 880 real crystal-structure-prediction candidates from this repository, labelled by the scoring rule the CSP module already used. The first trial found six defects in the skills. v0.4.1 addresses them; on the same structures the XRD check now agrees with the label on 135 of 137 relaxed matching candidates (113 before). That second run is a regression check on the structures the fixes were developed on, not an independent validation. Reports: [first trial](results/skills_csp_trial_20261210T0111Z/report.md), [after the fixes](results/skills_csp_trial_20261210T0217Z/report.md).
+
+**Known limits.** A PASS from the validator means physically plausible, not correct. The XRD check is only usable after relaxation. The hull skill's bundled table covers 12 chemical systems and its energies have no stated source; it covered none of the trial's 11 compounds, so the hull values are untested and the full chain approved no candidate from that run.
+
+The skills were written in a Google Antigravity session. [`docs/ANTIGRAVITY_FIELD_REPORT.md`](docs/ANTIGRAVITY_FIELD_REPORT.md) records the migration from Claude Code and the friction met on the way.
+
 ## Reproduction
 
 Requires Python 3.12. Raw data is not in the repository; scripts download it at pinned versions with md5 checks (about 0.9 GB).
@@ -95,6 +116,10 @@ REFS=data/raw/csp_ablation/T180_refs bash src/csp/g0/run_eval.sh results/<run_id
 # Checks against the official implementation
 .venv/bin/python tests/check_thermal_official_port.py data/raw/kappa/<commit> results/<thermal_run_id>
 .venv/bin/python tests/check_csp_official_port.py
+
+# Agent skills: contract checks (the last check needs uv), then the trial on real CSP output (needs data/raw/csp_ablation)
+.venv/bin/python tests/check_antigravity_skills.py
+.venv/bin/python evals/run_skills_csp_trial.py
 ```
 
 Each module report ends with its full command list, including plotting.
@@ -109,7 +134,11 @@ data/thermal/   measured values and literature sources for chip cooling
 modules/        reports for the three modules and the two commercial evidence gates (Chinese first, English below)
 src/            download, run, analysis and plotting scripts per module
 results/        per-run configuration, provenance, raw outputs and figures
-tests/          per-material and per-structure checks against the official scoring logic
+tests/          per-material and per-structure checks against the official scoring logic; contract checks for the skills
+skills/         four agent skills (SKILL.md + script each); plugin.json at the root describes them
+evals/          the trial of the skills on real CSP output
+docs/           field report on the migration from Claude Code to Antigravity
+GEMINI.md       workspace rules for Antigravity (CLAUDE.md holds the rules for Claude Code)
 memo/           decision memos (Markdown snapshots exported from Claude Docs) and their index
 PRODUCT_PLAN.md the original build plan (20 November 2026), kept as a record
 ```
@@ -137,3 +166,4 @@ The code (`src/`, `board/`, `tests/`) is MIT licensed; see [LICENSE](LICENSE). T
 - The battery backtest's "experiment count" is reading a published number, not an experiment cost; there is no real cost data for any investment.
 - Many market-layer numbers come from an unpublished article series and are not yet verified; the board shows them in grey.
 - The three lenses (scientific validation, commercial strategy, S&O) organise the questions; they do not represent anyone's views.
+- The agent skills were tried on one CSP run (one generative model, one seed, 11 compounds), and the fixes were developed on those same structures. The hull skill's reference energies have no stated source.
